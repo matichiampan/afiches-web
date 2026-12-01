@@ -819,6 +819,8 @@ html:not([data-theme=dark]),[data-theme=dark]{--type-orange:#f97316;--title-acce
 .mq-set img[alt="DEF"]{height:30px}
 .mq-set img[alt="Orja"]{height:45.3px}
 .mq-set img[alt="Eventys"]{height:46.5px}
+.mq-set img[alt="Conectados ISP"]{height:40px}
+.mq-set img[alt="MBC Internet"]{height:50px}
 .mq-set img[alt="UADE"]{height:36.3px}
 .mq-set img[alt="La Política Online"]{height:27.3px}
 .mq-set img[alt="Diario Perfil"]{height:25px}
