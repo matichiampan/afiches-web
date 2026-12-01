@@ -56,6 +56,7 @@ const ICON = {
   online: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
   ia: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
   cuali: '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+  cx: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
   presencial: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   exit: '<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
   mystery: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
@@ -152,7 +153,7 @@ for (const lang of LANGS) {
 <section class="pg-choose"><p class="pg-end-sub">${L(lang, 'Para elegir entre las opciones online', 'Choosing between the online options')}</p>${balls(lang, ['cuali', 'ia', 'online'])}</section>
 ${ending(lang, L(lang, 'Contanos qué necesitás conocer. Te ayudamos a definir el estudio adecuado.', 'Tell us what you need to know. We’ll help you define the right study.'), L(lang, 'Consulta', 'Inquiry'), null, { button: L(lang, 'Consultar por un estudio', 'Ask about a study') })}</div></article>`;
   const ld = [{ '@type': 'CollectionPage', '@id': SITE + url, url: SITE + url, name: L(lang, 'Servicios de Afiches', 'Afiches services'), inLanguage: lang, about: ORG, hasPart: SERVICES.map(sv => ({ '@id': SITE + serviceUrl(sv.key, lang) + '#service' })) }, crumbsLd(items)];
-  await write(url.slice(1) + 'index.html', page({ lang, url, alts,title: L(lang, 'Servicios de investigación de mercado y opinión pública | Afiches', 'Market research and public opinion services | Afiches'), description: L(lang, 'Encuestas online con IA, entrevistas en profundidad con IA, encuestas online tradicionales, encuestas presenciales, exit polls, mystery shopper, análisis de datos y publicidad digital.', 'Online surveys with AI, in-depth interviews with AI, traditional online surveys, in-person surveys, exit polls, mystery shopping, data analysis and digital advertising.'), body, ld, current: 'servicios' }));
+  await write(url.slice(1) + 'index.html', page({ lang, url, alts,title: L(lang, 'Servicios de investigación de mercado y opinión pública | Afiches', 'Market research and public opinion services | Afiches'), description: L(lang, 'Encuestas online con IA, entrevistas en profundidad con IA, experiencia del cliente (CX), encuestas online tradicionales, encuestas presenciales, exit polls, mystery shopper, análisis de datos y publicidad digital.', 'Online surveys with AI, in-depth interviews with AI, customer experience (CX), traditional online surveys, in-person surveys, exit polls, mystery shopping, data analysis and digital advertising.'), body, ld, current: 'servicios' }));
 }
 
 // ---------- informes ----------
