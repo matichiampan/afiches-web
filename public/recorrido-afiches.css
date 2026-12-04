@@ -887,7 +887,8 @@ html:not([data-theme=dark]),[data-theme=dark]{--type-orange:#f97316;--title-acce
 .mq-sec .mq-pair .mq-t2{align-self:end}
 @media(max-width:700px){.mq-pair{grid-template-columns:118px minmax(0,1fr)}.mq-sec .mq-pair .mq-title{padding-bottom:10px}.mq-pair .mq-t1{padding-left:12px;padding-right:12px}.mq-pair .mq-static{padding-left:0;padding-right:0}.mq-pair .mq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 86%,transparent)}}
 .mq-set img[alt="Cachafaz"]{height:50.2px}
-.mq-set img[alt="Radio Zónica"]{height:52px}
+.mq-set img[alt="Radio Zónica"]{height:50px;width:50px;filter:none;mix-blend-mode:normal;opacity:1;border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+[data-theme="dark"] .mq-set img[alt="Radio Zónica"]{filter:none;opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .mq-set img[alt="FUCA"]{height:30px}
 .mq-set img[alt="Creative Group"]{height:26.5px}
 .mq-set img[alt="Bastardos a Sangre Fría"]{height:32px}
