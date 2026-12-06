@@ -30,5 +30,22 @@ await fs.writeFile(path.join(dist, '_redirects'), [
   '/estudios / 301',
   '/reportes / 301',
   '/app / 301',
+  // servicios que se sacaron de la web (encuestas presenciales y publicidad digital)
+  '/servicios/encuestas-presenciales /servicios/ 301',
+  '/servicios/encuestas-presenciales/ /servicios/ 301',
+  '/en/services/in-person-surveys /en/services/ 301',
+  '/en/services/in-person-surveys/ /en/services/ 301',
+  '/pt/servicos/pesquisas-presenciais /pt/servicos/ 301',
+  '/pt/servicos/pesquisas-presenciais/ /pt/servicos/ 301',
+  '/fr/services/enquetes-en-face-a-face /fr/services/ 301',
+  '/fr/services/enquetes-en-face-a-face/ /fr/services/ 301',
+  '/servicios/publicidad-digital /servicios/ 301',
+  '/servicios/publicidad-digital/ /servicios/ 301',
+  '/en/services/digital-advertising /en/services/ 301',
+  '/en/services/digital-advertising/ /en/services/ 301',
+  '/pt/servicos/publicidade-digital /pt/servicos/ 301',
+  '/pt/servicos/publicidade-digital/ /pt/servicos/ 301',
+  '/fr/services/publicite-digitale /fr/services/ 301',
+  '/fr/services/publicite-digitale/ /fr/services/ 301',
 ].join('\n') + '\n');
 console.log('Landing publicada en dist/ (/, /en/, /pt/) · /estudios/* y /reportes/* redirigen al cartel de mail de la home');

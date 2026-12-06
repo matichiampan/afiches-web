@@ -47,7 +47,7 @@ export const ARTICLES = [
     refs: ['Cochran, W. G. (1977). <em>Sampling Techniques</em> (3.ª ed.). Wiley.', 'Kish, L. (1965). <em>Survey Sampling</em>. Wiley.', 'Lohr, S. L. (2019). <em>Sampling: Design and Analysis</em> (2.ª ed.). CRC Press.'],
   },
   {
-    slug: 'mystery-shopping-definicion-y-diseno', draft: true, date: '2026-10-11', services: ['mystery', 'presencial'],
+    slug: 'mystery-shopping-definicion-y-diseno', draft: true, date: '2026-10-11', services: ['mystery', 'cx'],
     title: 'Mystery shopping: definición, diseño y usos en la evaluación de la calidad de servicio',
     description: 'Qué es el mystery shopping o cliente incógnito, en qué se diferencia de las encuestas de satisfacción, cómo se diseña una evaluación y qué consideraciones éticas y metodológicas requiere.',
     sections: [

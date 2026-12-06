@@ -26,22 +26,22 @@ const SOCIAL = ['https://www.linkedin.com/company/afiches-consultora', 'https://
 const META = {
   es: {
     title: 'Afiches | Investigación cualitativa y cuantitativa potenciada por IA',
-    description: 'Consultora de investigación de mercado y opinión pública en Argentina. Encuestas online y presenciales, exit polls y entrevistas cualitativas con IA.',
+    description: 'Consultora de investigación de mercado y opinión pública en Argentina. Encuestas online, exit polls y entrevistas cualitativas con IA.',
     locale: 'es_AR', ogImage: `${SITE}/og-afiches-es.png`, ogAlt: 'Afiches: investigación cualitativa y cuantitativa potenciada por IA',
   },
   en: {
     title: 'Afiches | Qualitative & quantitative research powered by AI',
-    description: 'Market research and public opinion firm in Argentina. Online and in-person surveys, exit polls and AI-assisted qualitative interviews.',
+    description: 'Market research and public opinion firm in Argentina. Online surveys, exit polls and AI-assisted qualitative interviews.',
     locale: 'en_US', ogImage: `${SITE}/og-afiches-en.png`, ogAlt: 'Afiches: qualitative and quantitative research powered by AI',
   },
   pt: {
     title: 'Afiches | Pesquisa qualitativa e quantitativa potencializada por IA',
-    description: 'Consultoria de pesquisa de mercado e opinião pública na Argentina. Pesquisas online e presenciais, pesquisas de boca de urna e entrevistas qualitativas com IA.',
+    description: 'Consultoria de pesquisa de mercado e opinião pública na Argentina. Pesquisas online, pesquisas de boca de urna e entrevistas qualitativas com IA.',
     locale: 'pt_BR', ogImage: `${SITE}/og-afiches-pt.png`, ogAlt: 'Afiches: pesquisa qualitativa e quantitativa potencializada por IA',
   },
   fr: {
     title: 'Afiches | Recherche qualitative et quantitative propulsée par l\'IA',
-    description: 'Cabinet d\'études de marché et d\'opinion publique en Argentine. Enquêtes en ligne et en face à face, sondages à la sortie des urnes et entretiens qualitatifs avec IA.',
+    description: 'Cabinet d\'études de marché et d\'opinion publique en Argentine. Enquêtes en ligne, sondages à la sortie des urnes et entretiens qualitatifs avec IA.',
     locale: 'fr_FR', ogImage: `${SITE}/og-afiches-fr.png`, ogAlt: 'Afiches\u00a0: recherche qualitative et quantitative propulsée par l\'IA',
   },
 };
@@ -160,10 +160,10 @@ function jsonLd(lang, faqList) {
         sameAs: SOCIAL,
         knowsLanguage: LANGS,
         knowsAbout: T(lang,
-          ['Investigación de mercado', 'Opinión pública', 'Encuestas online', 'Encuestas presenciales', 'Exit polls', 'Investigación cualitativa', 'Investigación cuantitativa', 'Entrevistas con inteligencia artificial', 'Reclutamiento en redes sociales'],
-          ['Market research', 'Public opinion', 'Online surveys', 'In-person surveys', 'Exit polls', 'Qualitative research', 'Quantitative research', 'AI-assisted interviews', 'Social media recruitment'],
-          ['Pesquisa de mercado', 'Opinião pública', 'Pesquisas online', 'Pesquisas presenciais', 'Pesquisas de boca de urna', 'Pesquisa qualitativa', 'Pesquisa quantitativa', 'Entrevistas com inteligência artificial', 'Recrutamento em redes sociais'],
-          ['Études de marché', 'Opinion publique', 'Enquêtes en ligne', 'Enquêtes en face à face', 'Sondages à la sortie des urnes', 'Recherche qualitative', 'Recherche quantitative', 'Entretiens avec intelligence artificielle', 'Recrutement sur les réseaux sociaux']),
+          ['Investigación de mercado', 'Opinión pública', 'Encuestas online', 'Exit polls', 'Investigación cualitativa', 'Investigación cuantitativa', 'Entrevistas con inteligencia artificial', 'Reclutamiento en redes sociales'],
+          ['Market research', 'Public opinion', 'Online surveys', 'Exit polls', 'Qualitative research', 'Quantitative research', 'AI-assisted interviews', 'Social media recruitment'],
+          ['Pesquisa de mercado', 'Opinião pública', 'Pesquisas online', 'Pesquisas de boca de urna', 'Pesquisa qualitativa', 'Pesquisa quantitativa', 'Entrevistas com inteligência artificial', 'Recrutamento em redes sociais'],
+          ['Études de marché', 'Opinion publique', 'Enquêtes en ligne', 'Sondages à la sortie des urnes', 'Recherche qualitative', 'Recherche quantitative', 'Entretiens avec intelligence artificielle', 'Recrutement sur les réseaux sociaux']),
         hasOfferCatalog: {
           '@type': 'OfferCatalog', name: T(lang, 'Servicios de investigación', 'Research services', 'Serviços de pesquisa', 'Services d\'études'),
           itemListElement: SERVICE_PAGES.map(sv => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: sv[lang].name, description: sv[lang].description, provider: { '@id': org } } })),
@@ -290,17 +290,17 @@ ${TEAM.map(p => `- **${p.name}**, ${p.es[0]}. ${p.es[1]}`).join('\n')}
 - X: ${SOCIAL[2]}
 
 ## English summary
-Afiches is a market research and public opinion firm based in Buenos Aires, Argentina. It runs qualitative and quantitative research powered by AI: it recruits participants through major digital platforms (500+ million social media users across the Americas, 30+ million in Argentina), conducts AI-assisted qualitative interviews at survey scale, and delivers online and in-person surveys, exit polls and digital advertising.
+Afiches is a market research and public opinion firm based in Buenos Aires, Argentina. It runs qualitative and quantitative research powered by AI: it recruits participants through major digital platforms (500+ million social media users across the Americas, 30+ million in Argentina), conducts AI-assisted qualitative interviews at survey scale, and delivers online surveys, exit polls, mystery shopping and data analysis.
 
 ${s('en')}
 
 ## Resumo em português
-A Afiches é uma consultoria de pesquisa de mercado e opinião pública com sede em Buenos Aires, Argentina. Faz pesquisa qualitativa e quantitativa potencializada por IA: recruta participantes nas principais plataformas digitais (mais de 500 milhões de usuários de redes sociais nas Américas, mais de 30 milhões na Argentina), realiza entrevistas qualitativas assistidas por IA em escala de pesquisa e entrega pesquisas online e presenciais, pesquisas de boca de urna e publicidade digital.
+A Afiches é uma consultoria de pesquisa de mercado e opinião pública com sede em Buenos Aires, Argentina. Faz pesquisa qualitativa e quantitativa potencializada por IA: recruta participantes nas principais plataformas digitais (mais de 500 milhões de usuários de redes sociais nas Américas, mais de 30 milhões na Argentina), realiza entrevistas qualitativas assistidas por IA em escala de pesquisa e entrega pesquisas online, pesquisas de boca de urna, cliente oculto e análise de dados.
 
 ${s('pt')}
 
 ## Résumé en français
-Afiches est un cabinet d'études de marché et d'opinion publique basé à Buenos Aires, en Argentine. Il mène des recherches qualitatives et quantitatives propulsées par l'IA : il recrute les participants sur les principales plateformes numériques (plus de 500 millions d'utilisateurs de réseaux sociaux dans les Amériques, plus de 30 millions en Argentine), réalise des entretiens qualitatifs assistés par IA à l'échelle d'une enquête et propose des enquêtes en ligne et en face à face, des sondages à la sortie des urnes et de la publicité digitale.
+Afiches est un cabinet d'études de marché et d'opinion publique basé à Buenos Aires, en Argentine. Il mène des recherches qualitatives et quantitatives propulsées par l'IA : il recrute les participants sur les principales plateformes numériques (plus de 500 millions d'utilisateurs de réseaux sociaux dans les Amériques, plus de 30 millions en Argentine), réalise des entretiens qualitatifs assistés par IA à l'échelle d'une enquête et propose des enquêtes en ligne, des sondages à la sortie des urnes, des missions de client mystère et de l'analyse de données.
 
 ${s('fr')}
 `;

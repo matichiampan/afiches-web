@@ -928,3 +928,5 @@ details.lang-menu{display:none;position:relative;overflow:visible;border:0;borde
 /* Servicios: 9 círculos. En pantallas anchas van en una fila; en medianas, 5 + 4. */
 @media(min-width:901px) and (max-width:1199px){.svc-balls{max-width:640px}}
 @media(min-width:1200px){.svc-balls{max-width:1100px;column-gap:18px}}
+/* celular: si el último servicio queda solo en su fila, va al centro */
+@media(max-width:560px){.svc-balls>.svc-ball:last-child:nth-child(3n+1){grid-column:2}}

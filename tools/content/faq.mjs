@@ -75,19 +75,19 @@ export const FAQ = [
  {
   "es": [
    "¿Hacen trabajo de campo?",
-   "Sí. Tenemos encuestadores propios para <a href=\"/servicios/encuestas-presenciales/\">encuestas presenciales</a>, <a href=\"/servicios/exit-polls/\">exit polls</a> y <a href=\"/servicios/mystery-shopper/\">mystery shopper</a>, y podemos combinar campo con reclutamiento online en un mismo estudio."
+   "Sí. Tenemos encuestadores propios para <a href=\"/servicios/exit-polls/\">exit polls</a> y <a href=\"/servicios/mystery-shopper/\">mystery shopper</a>, y podemos combinar campo con reclutamiento online en un mismo estudio."
   ],
   "en": [
    "Do you do fieldwork?",
-   "Yes. We have our own interviewers for <a href=\"/servicios/encuestas-presenciales/\">in-person surveys</a>, <a href=\"/servicios/exit-polls/\">exit polls</a> and <a href=\"/servicios/mystery-shopper/\">mystery shopping</a>, and we can combine fieldwork with online recruitment in the same study."
+   "Yes. We have our own interviewers for <a href=\"/servicios/exit-polls/\">exit polls</a> and <a href=\"/servicios/mystery-shopper/\">mystery shopping</a>, and we can combine fieldwork with online recruitment in the same study."
   ],
   "pt": [
    "Vocês fazem trabalho de campo?",
-   "Sim. Temos entrevistadores próprios para <a href=\"/servicios/encuestas-presenciales/\">pesquisas presenciais</a>, <a href=\"/servicios/exit-polls/\">pesquisas de boca de urna (exit polls)</a> e <a href=\"/servicios/mystery-shopper/\">cliente oculto (mystery shopping)</a>, e podemos combinar campo com recrutamento online em um mesmo estudo."
+   "Sim. Temos entrevistadores próprios para <a href=\"/servicios/exit-polls/\">pesquisas de boca de urna (exit polls)</a> e <a href=\"/servicios/mystery-shopper/\">cliente oculto (mystery shopping)</a>, e podemos combinar campo com recrutamento online em um mesmo estudo."
   ],
   "fr": [
    "Faites-vous du travail de terrain ?",
-   "Oui. Nous avons nos propres enquêteurs pour les <a href=\"/servicios/encuestas-presenciales/\">enquêtes en face à face</a>, les <a href=\"/servicios/exit-polls/\">sondages à la sortie des urnes</a> et le <a href=\"/servicios/mystery-shopper/\">client mystère</a>, et nous pouvons combiner terrain et recrutement en ligne dans une même étude."
+   "Oui. Nous avons nos propres enquêteurs pour les <a href=\"/servicios/exit-polls/\">sondages à la sortie des urnes</a> et le <a href=\"/servicios/mystery-shopper/\">client mystère</a>, et nous pouvons combiner terrain et recrutement en ligne dans une même étude."
   ]
  },
  {
