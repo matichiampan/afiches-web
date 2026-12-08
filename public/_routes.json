@@ -1,5 +1,10 @@
 {
   "version": 1,
-  "include": ["/api/*", "/docs/*", "/dashboards/*"],
+  "include": [
+    "/api/*",
+    "/docs/*",
+    "/dashboards/*",
+    "/openai-business-profile-0291d337ef8e5311c7dc5633cc150fd6d5906b343171fdee81478f1d420ff293.html"
+  ],
   "exclude": []
 }
