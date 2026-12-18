@@ -290,17 +290,17 @@ ${TEAM.map(p => `- **${p.name}**, ${p.es[0]}. ${p.es[1]}`).join('\n')}
 - X: ${SOCIAL[2]}
 
 ## English summary
-Afiches is a market research and public opinion firm based in Buenos Aires, Argentina. It runs qualitative and quantitative research powered by AI: it recruits participants through major digital platforms (500+ million social media users across the Americas, 30+ million in Argentina), conducts AI-assisted qualitative interviews at survey scale, and delivers online surveys, exit polls, mystery shopping and data analysis.
+Afiches is a market research and public opinion firm based in Buenos Aires, Argentina. It runs qualitative and quantitative research powered by AI: it recruits participants through major digital platforms (700+ million social media users across the Americas, 30+ million in Argentina), conducts AI-assisted qualitative interviews at survey scale, and delivers online surveys, exit polls, mystery shopping and data analysis.
 
 ${s('en')}
 
 ## Resumo em português
-A Afiches é uma consultoria de pesquisa de mercado e opinião pública com sede em Buenos Aires, Argentina. Faz pesquisa qualitativa e quantitativa potencializada por IA: recruta participantes nas principais plataformas digitais (mais de 500 milhões de usuários de redes sociais nas Américas, mais de 30 milhões na Argentina), realiza entrevistas qualitativas assistidas por IA em escala de pesquisa e entrega pesquisas online, pesquisas de boca de urna, cliente oculto e análise de dados.
+A Afiches é uma consultoria de pesquisa de mercado e opinião pública com sede em Buenos Aires, Argentina. Faz pesquisa qualitativa e quantitativa potencializada por IA: recruta participantes nas principais plataformas digitais (mais de 700 milhões de usuários de redes sociais nas Américas, mais de 30 milhões na Argentina), realiza entrevistas qualitativas assistidas por IA em escala de pesquisa e entrega pesquisas online, pesquisas de boca de urna, cliente oculto e análise de dados.
 
 ${s('pt')}
 
 ## Résumé en français
-Afiches est un cabinet d'études de marché et d'opinion publique basé à Buenos Aires, en Argentine. Il mène des recherches qualitatives et quantitatives propulsées par l'IA : il recrute les participants sur les principales plateformes numériques (plus de 500 millions d'utilisateurs de réseaux sociaux dans les Amériques, plus de 30 millions en Argentine), réalise des entretiens qualitatifs assistés par IA à l'échelle d'une enquête et propose des enquêtes en ligne, des sondages à la sortie des urnes, des missions de client mystère et de l'analyse de données.
+Afiches est un cabinet d'études de marché et d'opinion publique basé à Buenos Aires, en Argentine. Il mène des recherches qualitatives et quantitatives propulsées par l'IA : il recrute les participants sur les principales plateformes numériques (plus de 700 millions d'utilisateurs de réseaux sociaux dans les Amériques, plus de 30 millions en Argentine), réalise des entretiens qualitatifs assistés par IA à l'échelle d'une enquête et propose des enquêtes en ligne, des sondages à la sortie des urnes, des missions de client mystère et de l'analyse de données.
 
 ${s('fr')}
 `;
