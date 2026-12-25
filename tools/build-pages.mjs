@@ -15,6 +15,7 @@ import { UI_PT } from './content/ui-pt.mjs';
 import { UI_FR } from './content/ui-fr.mjs';
 import { langScript, langSwitch } from './lang-redirect.mjs';
 import { analyticsScript } from './analytics.mjs';
+import { isExtra, tr, LOCALE, checkMissing } from './i18n.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pub = path.resolve(here, '../public');
@@ -28,8 +29,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // textos de interfaz: es y en van en la llamada; el portugués sale de tools/content/ui-pt.mjs (clave = texto en español)
 const missingPt = new Set();
 const UI = { pt: UI_PT, fr: UI_FR };
-const L = (lang, es, en) => (lang === 'en' ? en : lang === 'es' ? es : (UI[lang][es] ?? (missingPt.add(`${lang}: ${es}`), es)));
+// en los idiomas extra (tools/i18n.mjs) se traduce el texto en inglés con su diccionario
+const L = (lang, es, en) => (lang === 'en' ? en : lang === 'es' ? es : isExtra(lang) ? tr(lang, en) : (UI[lang][es] ?? (missingPt.add(`${lang}: ${es}`), es)));
 const IDX = { es: 0, en: 1, pt: 2, fr: 3 };
+const lab = (label, lang) => (lang in IDX ? label[IDX[lang]] : tr(lang, label[1]));
 
 // ---------- piezas de la landing ----------
 const shell = {};
@@ -50,7 +53,7 @@ for (const lang of LANGS) {
 // Índice de circulitos: el mismo de la home (recorrido-afiches.js), con enlaces a /#sección
 const railSrc = await fs.readFile(path.join(pub, 'recorrido-afiches.js'), 'utf8');
 const DEST = JSON.parse(railSrc.match(/const destinations=(\[.*?\]\]);/)[1].replace(/'/g, '"'));
-const rail = (lang, current) => `<nav class="journey top" aria-label="${L(lang, 'Seguí explorando Afiches', 'Keep exploring Afiches')}">${DEST.map(([id, label, color, d]) => `<a href="${home(lang)}${id === 'inicio' ? '' : '#' + id}" style="--dot:${color}" aria-label="${esc(label[IDX[lang]])}"${id === current ? ' aria-current="location"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="${d}"/></svg><span>${esc(label[IDX[lang]])}</span></a>`).join('')}</nav>`;
+const rail = (lang, current) => `<nav class="journey top" aria-label="${L(lang, 'Seguí explorando Afiches', 'Keep exploring Afiches')}">${DEST.map(([id, label, color, d]) => `<a href="${home(lang)}${id === 'inicio' ? '' : '#' + id}" style="--dot:${color}" aria-label="${esc(lab(label, lang))}"${id === current ? ' aria-current="location"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="${d}"/></svg><span>${esc(lab(label, lang))}</span></a>`).join('')}</nav>`;
 
 const ICON = {
   online: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
@@ -78,13 +81,13 @@ const ORG_NODE = {
   email: 'info@afiches.net',
   sameAs: ['https://www.linkedin.com/company/afiches-consultora', 'https://www.instagram.com/afiches_consultora/', 'https://x.com/AfichesAC'],
   areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Place', name: 'América Latina' }],
-  knowsLanguage: ['es', 'en', 'pt', 'fr'],
+  knowsLanguage: LANGS,
 };
 // alts: la dirección de esta misma página en cada idioma { es, en, pt } (selector de idioma, hreflang y redirección automática)
 function page({ lang, url, alts = { es: '/', en: '/en/', pt: '/pt/' }, title, description, body, ld = [], robots = 'index,follow,max-image-preview:large', ogImage, banner = '', current = '' }) {
   const s = shell[lang];
   const header = s.header.replace(/<!--lang-->[\s\S]*?<!--\/lang-->/, () => langSwitch(lang, alts)).replace('</header>', rail(lang, current) + '</header>');
-  const og = ogImage || `${SITE}/og-afiches-${lang}.png`;
+  const og = ogImage || `${SITE}/og-afiches-${isExtra(lang) ? 'en' : lang}.png`;
   const graph = { '@context': 'https://schema.org', '@graph': [ORG_NODE, ...ld] };
   return `<!doctype html>
 <html lang="${lang}" data-theme="dark">
@@ -96,7 +99,7 @@ ${robots.startsWith('index') ? LANGS.map(l => `<link rel="alternate" hreflang="$
 <meta name="theme-color" content="#f97316"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Afiches"><meta property="og:url" content="${SITE}${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${og}">
-<meta property="og:locale" content="${({ es: 'es_AR', en: 'en_US', pt: 'pt_BR', fr: 'fr_FR' })[lang]}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@AfichesAC">
+<meta property="og:locale" content="${LOCALE[lang]}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@AfichesAC">
 ${s.themeInit}
 ${robots.startsWith('index') ? langScript(lang, alts) + '\n' : ''}${s.fonts}
 ${s.style}<link rel="stylesheet" href="/recorrido-afiches.css"><link rel="stylesheet" href="/paginas.css">
@@ -162,7 +165,8 @@ for (const st of STUDY_PAGES) for (const lang of LANGS) {
   const t = st[lang], url = reportUrl(st.slug, lang), alts = urlsOf(l => reportUrl(st.slug, l));
   const items = [[L(lang, 'Inicio', 'Home'), home(lang)], [L(lang, 'Informes', 'Reports'), reportsIndex(lang)], [t.title, url]];
   const access = `${home(lang)}?estudio=${st.slug}#estudios`;
-  const field = t.ficha.find(f => /Campo|Fieldwork|Terrain/.test(f[0]))?.[1];
+  const fi = st.en.ficha.findIndex(f => /Fieldwork/.test(f[0]));
+  const field = isExtra(lang) ? (fi >= 0 ? t.ficha[fi]?.[1] : undefined) : t.ficha.find(f => /Campo|Fieldwork|Terrain/.test(f[0]))?.[1];
   const body = `<article class="pg pg-report"><div class="wrap">${crumbs(lang, items)}
 <header class="pg-hero"><div class="pg-hero-text"><p class="pg-date">${[field, t.sample || t.ficha[0][1]].filter(Boolean).map(esc).join(', ')}</p><h1>${esc(t.title)}</h1><p class="pg-lead">${esc(t.lead)}</p><div class="pg-actions"><a class="pill-button" href="${access}">${L(lang, 'Acceder al informe completo', 'Access the full report')} ↗</a>${st.dashboard ? `<a class="pg-mail" href="${st.dashboard}">${L(lang, 'Ver el dashboard', 'Open the dashboard')} ↗</a>` : ''}</div></div><a class="pg-cover" href="${access}" aria-label="${esc(L(lang, 'Abrir el informe ', 'Open the report ') + t.title)}"><img src="${cover(st)}" alt="" width="760" height="428"></a></header>
 ${row(L(lang, 'Datos principales', 'Key findings'), `<div class="pg-stats">${t.stats.map(([n, d]) => `<div class="pg-stat">${dots(n)}<div><b>${esc(n)}</b><span>${esc(d)}</span></div></div>`).join('')}</div>`)}
@@ -208,6 +212,7 @@ for (const a of ARTICLES) {
 await write('recursos/index.html', page({ lang: 'es', url: '/recursos/', title: 'Recursos (borradores) | Afiches', description: 'Borradores de artículos', robots: 'noindex,nofollow', banner: '<div class="draft-banner">BORRADORES · no publicados</div>', body: `<article class="pg"><div class="wrap"><header class="pg-hero pg-hero-plain"><div class="pg-hero-text"><h1>Recursos</h1><p class="pg-lead">Borradores para revisar.</p></div></header><ol class="pg-list">${ARTICLES.map(a => `<li><a href="/borradores/recursos/${a.slug}/" style="--c:#ddd6fe"><span class="pg-list-dot">${icon(a.services[0])}</span><b>${esc(a.title)}</b><span class="pg-list-txt">${esc(a.description)}</span><i aria-hidden="true">→</i></a></li>`).join('')}</ol></div></article>` }), draftsOut);
 
 // ---------- sitemap y llms.txt ----------
+checkMissing('build-pages');
 if (missingPt.size) throw new Error('Faltan traducciones en tools/content/ui-pt.mjs y ui-fr.mjs (clave = texto en español):\n' + [...missingPt].map(s => ' - ' + s).join('\n'));
 // cada página con su dirección en los tres idiomas { es, en, pt }
 const pairs = [urlsOf(home), urlsOf(servicesIndex), ...SERVICES.map(s => urlsOf(l => serviceUrl(s.key, l))), urlsOf(reportsIndex), urlsOf(faqUrl), ...listedStudies.map(s => urlsOf(l => reportUrl(s.slug, l)))];

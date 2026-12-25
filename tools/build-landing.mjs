@@ -9,6 +9,7 @@ import { toLang, LANGS } from './site-paths.mjs';
 import { SERVICES as SERVICE_PAGES } from './content/services.mjs';
 import { langScript, langSwitch } from './lang-redirect.mjs';
 import { analyticsScript } from './analytics.mjs';
+import { EXTRA, isExtra, tr, deepTr, NAME, LOCALE, scriptStrings, clientDict, checkMissing } from './i18n.mjs';
 
 const SITE = 'https://afiches.net';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -16,11 +17,14 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../public');
 const out = path.join(root, 'sitio');
 const tpl = await fs.readFile(path.join(root, 'direccion-episto.html'), 'utf8');
+// textos en inglés que traducen los scripts del navegador (window.t) en los idiomas extra
+const SCRIPT_EN = scriptStrings([...tpl.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n') + '\n' + await fs.readFile(path.join(root, 'recorrido-afiches.js'), 'utf8'));
 
-const URLS = { es: `${SITE}/`, en: `${SITE}/en/`, pt: `${SITE}/pt/`, fr: `${SITE}/fr/` };
-const PATHS = { es: '/', en: '/en/', pt: '/pt/', fr: '/fr/' };
+const PATHS = Object.fromEntries(LANGS.map(l => [l, l === 'es' ? '/' : `/${l}/`]));
+const URLS = Object.fromEntries(LANGS.map(l => [l, SITE + PATHS[l]]));
 // elige el texto del idioma (es, en, pt)
-const T = (lang, es, en, pt, fr) => ({ es, en, pt, fr })[lang];
+// en los idiomas extra (tools/i18n.mjs) se traduce el texto en inglés con su diccionario
+const T = (lang, es, en, pt, fr) => (isExtra(lang) ? tr(lang, en) : ({ es, en, pt, fr })[lang]);
 const SOCIAL = ['https://www.linkedin.com/company/afiches-consultora', 'https://www.instagram.com/afiches_consultora/', 'https://x.com/AfichesAC'];
 
 const META = {
@@ -45,6 +49,7 @@ const META = {
     locale: 'fr_FR', ogImage: `${SITE}/og-afiches-fr.png`, ogAlt: 'Afiches\u00a0: recherche qualitative et quantitative propulsée par l\'IA',
   },
 };
+for (const l of EXTRA) META[l] = { title: tr(l, META.en.title), description: tr(l, META.en.description), locale: LOCALE[l], ogImage: `${SITE}/og-afiches-en.png`, ogAlt: tr(l, META.en.ogAlt) };
 
 // Estudios: textos corregidos (tildes) y traducidos
 const STUDY = {
@@ -91,6 +96,7 @@ const STUDY = {
     fr: ['Recherche', 'Crise au Venezuela', 'Janvier 2026', 'Synthèse régionale', 'Venezuela, Colombie, Brésil et Argentine', 'Une lecture régionale de la crise vénézuélienne, de la perception du régime et de la position face à l\'intervention extérieure.'],
   },
 };
+for (const st of Object.values(STUDY)) for (const l of EXTRA) st[l] = tr(l, st.en);
 const studies = listedReports.filter(r => STUDY[r.slug]).map(r => ({ slug: r.slug, cover: r.coverUrl || `/studies/${r.slug}.jpg`, t: STUDY[r.slug] }));
 // Estudios con dashboard público: la tarjeta suma un link directo al dashboard (el PDF sigue pidiendo el mail).
 const dash = Object.fromEntries(reports.filter(r => r.dashboardUrl).map(r => [r.slug, r.dashboardUrl]));
@@ -100,6 +106,7 @@ const TEAM = [
   { name: 'Faustino Raggi', img: 'faustino-raggi', es: ['Cofundador', 'Lidera el área comercial. Antes fue Consumer Insights Coordinator en Disney. Formación en Sociología (UBA).'], en: ['Co-founder', 'Leads the commercial area. Previously Consumer Insights Coordinator at Disney. Background in sociology (University of Buenos Aires).'], pt: ['Cofundador', 'Lidera a área comercial. Antes foi Consumer Insights Coordinator na Disney. Formação em Sociologia (Universidade de Buenos Aires).'], fr: ['Cofondateur', 'Dirige le pôle commercial. Auparavant Consumer Insights Coordinator chez Disney. Formation en sociologie (Université de Buenos Aires).'] },
   { name: 'Luciana Modica', img: 'luciana-modica', es: ['Líder comercial', 'Lidera el desarrollo de negocios en EE.UU. Fundó LIAP. MPA, Columbia University (2027).'], en: ['Commercial Lead', 'Leads business development in the U.S. Founded LIAP. MPA, Columbia University (2027).'], pt: ['Líder comercial', 'Lidera o desenvolvimento de negócios nos EUA. Fundou a LIAP. MPA, Columbia University (2027).'], fr: ['Responsable commerciale', 'Dirige le développement commercial aux États-Unis. A fondé LIAP. MPA, Columbia University (2027).'] },
 ];
+for (const p of TEAM) for (const l of EXTRA) p[l] = tr(l, p.en);
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const text = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -117,7 +124,7 @@ function keepLang(html, lang) {
       let t;
       while ((t = tag.exec(s))) { depth += t[0] === '</span>' ? -1 : 1; if (!depth) { close = t.index; break; } }
       if (close < 0) throw new Error('span sin cerrar cerca de: ' + s.slice(start, start + 80));
-      const content = m[1] === lang ? s.slice(inner, close) : '';
+      const content = m[1] === lang ? s.slice(inner, close) : isExtra(lang) && m[1] === 'en' ? tr(lang, s.slice(inner, close)) : '';
       s = s.slice(0, start) + content + s.slice(close + 7);
       open.lastIndex = start;
     }
@@ -238,18 +245,21 @@ function build(lang) {
   h = h.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="index,follow,max-image-preview:large">');
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(META[lang].title)}</title>\n${headTags(lang)}`);
   // cada idioma vive en su URL; el idioma del navegador (o la elección del botón ES/EN) decide a cuál ir (ver lang-redirect.mjs)
-  h = h.replace(/<script>\(\(\)=>\{let l;try\{l=localStorage\.getItem\("afiches-lang"\)\}[\s\S]*?<\/script>/, () => '<script>window.t=(es,en,pt,fr)=>{var l=document.documentElement.lang;return l==="en"?en:l==="pt"?(pt==null?en:pt):l==="fr"?(fr==null?en:fr):es};</script>\n' + langScript(lang, PATHS));
+  h = h.replace(/<script>\(\(\)=>\{let l;try\{l=localStorage\.getItem\("afiches-lang"\)\}[\s\S]*?<\/script>/, () => (isExtra(lang)
+    ? `<script>window.I18N=${JSON.stringify(clientDict(lang, SCRIPT_EN)).replace(/</g, '\\u003c')};window.t=(es,en,pt,fr)=>{var v=window.I18N[en];return v==null?en:v};</script>\n`
+    : '<script>window.t=(es,en,pt,fr)=>{var l=document.documentElement.lang;return l==="en"?en:l==="pt"?(pt==null?en:pt):l==="fr"?(fr==null?en:fr):es};</script>\n') + langScript(lang, PATHS));
   h = h.replace(/ const langBtn=document\.querySelector\('\.lang-toggle'\);[\s\S]*?\r?\n applyLang\(\);\r?\n/, '\n');
   h = h.replace(/<button class="lang-toggle" type="button" aria-label="Cambiar idioma">([\s\S]*?)<\/button>/, () => langSwitch(lang, PATHS));
   h = h.replace(/placeholder="[^"]*" data-ph-es="([^"]*)" data-ph-en="([^"]*)" data-ph-pt="([^"]*)" data-ph-fr="([^"]*)"/g, (_, es, en, pt, fr) => `placeholder="${T(lang, es, en, pt, fr)}"`);
   h = h.replace(/<p class="local-note">[\s\S]*?<\/p>/g, '');
   h = h.replace(/<div class="report-grid" id="report-grid">[\s\S]*?<\/div>/, `<div class="report-grid" id="report-grid">${studyCards(lang)}</div>`);
   if (lang !== 'es') {
-    // el video del entrevistador de IA está en cada idioma: afiches-ia-en/pt/fr.mp4 (el de español es afiches-ia.mp4)
-    h = h.replace('src="/videos/afiches-ia.mp4?v=2"', `src="/videos/afiches-ia-${lang}.mp4?v=2"`); h = h.replace('poster="/videos/afiches-ia-es.jpg?v=2"', `poster="/videos/afiches-ia-${lang}.jpg?v=2"`);
+    // el video del entrevistador de IA está en cada idioma: afiches-ia-<idioma>.mp4 y .jpg (el video en español es afiches-ia.mp4)
+    h = h.replace('src="/videos/afiches-ia.mp4?v=3"', `src="/videos/afiches-ia-${lang}.mp4?v=3"`); h = h.replace('poster="/videos/afiches-ia-es.jpg?v=3"', `poster="/videos/afiches-ia-${lang}.jpg?v=3"`);
     h = toLang(h, lang);
-    for (const [a, b] of Object.entries({ en: ARIA_EN, pt: ARIA_PT, fr: ARIA_FR }[lang])) h = h.split(`aria-label="${a}"`).join(`aria-label="${b}"`).split(`alt="${a}"`).join(`alt="${b}"`);
-    h = h.replace("theme.setAttribute('aria-label',dark?'Activar modo claro':'Activar modo oscuro');", T(lang, '', "theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');", "theme.setAttribute('aria-label',dark?'Ativar modo claro':'Ativar modo escuro');", "theme.setAttribute('aria-label',dark?'Activer le mode clair':'Activer le mode sombre');"));
+    const aria = isExtra(lang) ? Object.fromEntries(Object.entries(ARIA_EN).map(([a, b]) => [a, tr(lang, b)])) : { en: ARIA_EN, pt: ARIA_PT, fr: ARIA_FR }[lang];
+    for (const [a, b] of Object.entries(aria)) h = h.split(`aria-label="${a}"`).join(`aria-label="${b}"`).split(`alt="${a}"`).join(`alt="${b}"`);
+    h = h.replace("theme.setAttribute('aria-label',dark?'Activar modo claro':'Activar modo oscuro');", isExtra(lang) ? `theme.setAttribute('aria-label',dark?${JSON.stringify(tr(lang, 'Switch to light mode'))}:${JSON.stringify(tr(lang, 'Switch to dark mode'))});` : T(lang, '', "theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');", "theme.setAttribute('aria-label',dark?'Ativar modo claro':'Ativar modo escuro');", "theme.setAttribute('aria-label',dark?'Activer le mode clair':'Activer le mode sombre');"));
   }
   const ld = JSON.stringify(jsonLd(lang, faqs(h))).replace(/</g, '\\u003c');
   h = h.replace('</head>', `<script type="application/ld+json">${ld}</script>\n${analyticsScript()}\n</head>`);
@@ -283,7 +293,7 @@ Los informes se acceden en ${URLS.es}#estudios (requiere dejar un mail).
 ${TEAM.map(p => `- **${p.name}**, ${p.es[0]}. ${p.es[1]}`).join('\n')}
 
 ## Contacto
-- Web: ${URLS.es} (español), ${URLS.en} (English), ${URLS.pt} (Português), ${URLS.fr} (Français)
+- Web: ${URLS.es} (español), ${URLS.en} (English), ${URLS.pt} (Português), ${URLS.fr} (Français), ${EXTRA.map(l => `${URLS[l]} (${NAME[l]})`).join(', ')}
 - Mail: info@afiches.net
 - LinkedIn: ${SOCIAL[0]}
 - Instagram: ${SOCIAL[1]}
@@ -333,4 +343,5 @@ for (const l of LANGS) {
 await fs.writeFile(path.join(out, 'robots.txt'), robots);
 await fs.writeFile(path.join(out, 'sitemap.xml'), sitemap);
 await fs.writeFile(path.join(out, 'llms.txt'), llms());
-console.log('Listo: public/sitio/ (index.html, en/, pt/ y fr/, robots.txt, sitemap.xml, llms.txt)');
+checkMissing('build-landing');
+console.log(`Listo: public/sitio/ (${LANGS.map(l => l === 'es' ? 'index.html' : l + '/').join(', ')}, robots.txt, sitemap.xml, llms.txt)`);

@@ -1,17 +1,21 @@
-// Rutas públicas del sitio en cada idioma (es, en, pt, fr). La plantilla usa las rutas en español;
+// Rutas públicas del sitio en cada idioma (es, en, pt, fr y los extra de tools/i18n.mjs). La plantilla usa las rutas en español;
 // build-landing.mjs las traduce para /en/, /pt/ y /fr/ con toLang().
 import { SERVICES } from './content/services.mjs';
+import './content/fill-langs.mjs';
+import { EXTRA } from './i18n.mjs';
 import { LANGS } from './lang-redirect.mjs';
 
 export { LANGS };
 export const SITE = 'https://afiches.net';
-const ROOT = { es: '/', en: '/en/', pt: '/pt/', fr: '/fr/' };
+const ROOT = { es: '/', en: '/en/', pt: '/pt/', fr: '/fr/', ...Object.fromEntries(EXTRA.map(l => [l, `/${l}/`])) };
 const SECTION = {
   es: { services: 'servicios/', reports: 'informes/', faq: 'preguntas-frecuentes/' },
   en: { services: 'services/', reports: 'reports/', faq: 'faq/' },
   pt: { services: 'servicos/', reports: 'relatorios/', faq: 'perguntas-frequentes/' },
   fr: { services: 'services/', reports: 'rapports/', faq: 'questions-frequentes/' },
 };
+// los idiomas extra usan las secciones del inglés (/de/services/, /ja/reports/…)
+for (const l of EXTRA) SECTION[l] = SECTION.en;
 export const home = lang => ROOT[lang];
 export const servicesIndex = lang => ROOT[lang] + SECTION[lang].services;
 export const reportsIndex = lang => ROOT[lang] + SECTION[lang].reports;

@@ -930,3 +930,23 @@ details.lang-menu{display:none;position:relative;overflow:visible;border:0;borde
 @media(min-width:1200px){.svc-balls{max-width:1100px;column-gap:18px}}
 /* celular: si el último servicio queda solo en su fila, va al centro */
 @media(max-width:560px){.svc-balls>.svc-ball:last-child:nth-child(3n+1){grid-column:2}}
+/* Selector de idiomas: globitos ES EN PT FR (+ el idioma del navegador si es uno de los extra) y "Otros idiomas" */
+.lang-toggle .lt[aria-current]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #0002}
+details.lang-more{position:relative;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;margin:0;padding:0}
+.lang-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 10px 0 8px;border-radius:15px;border:1px solid var(--line);background:var(--wash);color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;line-height:1}
+.lang-more summary::-webkit-details-marker{display:none}
+.lang-more summary svg{width:14px;height:14px;flex:none}
+.lang-more summary::after,.lang-more[open] summary::after{content:"";position:static;display:block;width:4px;height:4px;padding:0;margin:0 0 0 1px;border-radius:0;background:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.lang-more[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lang-more summary:hover,.lang-more[open] summary{color:var(--accent)}
+.lang-more .lmo-list{position:absolute;right:0;top:calc(100% + 8px);z-index:70;display:grid;min-width:170px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--deep)}
+.lang-more .lmo-list a{display:block;padding:9px 12px;border-radius:9px;color:var(--ink);font-size:14px;line-height:1.2;text-decoration:none}
+.lang-more .lmo-list a:hover{background:var(--wash);color:var(--accent)}
+.lang-menu .lm-other{margin:6px 6px 2px;padding:10px 6px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em;line-height:1.2}
+@media(max-width:460px){details.lang-more{display:none!important}}
+/* Japonés, coreano y chino: Poppins para lo latino y la fuente del sistema para el resto */
+html[lang=ja] body{font-family:Poppins,"Poppins Fallback","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-break:strict}
+html[lang=ko] body{font-family:Poppins,"Poppins Fallback","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+html[lang=zh] body{font-family:Poppins,"Poppins Fallback","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-break:strict}
+.lang-menu summary::after,.lang-menu[open] summary::after{position:static;display:block;padding:0;border-radius:0;background:none}
+@media(max-width:640px){.lang-more summary{padding:0 9px 0 8px}.lang-more summary .lang-other-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
