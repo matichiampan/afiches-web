@@ -15,7 +15,7 @@ import { UI_PT } from './content/ui-pt.mjs';
 import { UI_FR } from './content/ui-fr.mjs';
 import { langScript, langSwitch } from './lang-redirect.mjs';
 import { analyticsScript } from './analytics.mjs';
-import { isExtra, tr, LOCALE, checkMissing } from './i18n.mjs';
+import { isExtra, tr, LOCALE, HL, textDir, checkMissing } from './i18n.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pub = path.resolve(here, '../public');
@@ -90,12 +90,12 @@ function page({ lang, url, alts = { es: '/', en: '/en/', pt: '/pt/' }, title, de
   const og = ogImage || `${SITE}/og-afiches-${isExtra(lang) ? 'en' : lang}.png`;
   const graph = { '@context': 'https://schema.org', '@graph': [ORG_NODE, ...ld] };
   return `<!doctype html>
-<html lang="${lang}" data-theme="dark">
+<html lang="${HL(lang)}"${textDir(lang) === 'rtl' ? ' dir="rtl"' : ''} data-theme="dark">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${robots}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${url}">
-${robots.startsWith('index') ? LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${alts[l]}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${alts.en}">` : ''}
+${robots.startsWith('index') ? LANGS.map(l => `<link rel="alternate" hreflang="${HL(l)}" href="${SITE}${alts[l]}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${alts.en}">` : ''}
 <meta name="theme-color" content="#f97316"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Afiches"><meta property="og:url" content="${SITE}${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${og}">
@@ -218,7 +218,7 @@ if (missingPt.size) throw new Error('Faltan traducciones en tools/content/ui-pt.
 const pairs = [urlsOf(home), urlsOf(servicesIndex), ...SERVICES.map(s => urlsOf(l => serviceUrl(s.key, l))), urlsOf(reportsIndex), urlsOf(faqUrl), ...listedStudies.map(s => urlsOf(l => reportUrl(s.slug, l)))];
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${pairs.flatMap(u => LANGS.map(l => `  <url><loc>${SITE}${u[l]}</loc><lastmod>${TODAY}</lastmod>${LANGS.map(k => `<xhtml:link rel="alternate" hreflang="${k}" href="${SITE}${u[k]}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u.en}"/></url>`)).join('\n')}
+${pairs.flatMap(u => LANGS.map(l => `  <url><loc>${SITE}${u[l]}</loc><lastmod>${TODAY}</lastmod></url>`)).join('\n')}
 </urlset>
 `;
 await fs.writeFile(path.join(out, 'sitemap.xml'), sm);

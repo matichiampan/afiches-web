@@ -950,3 +950,29 @@ html[lang=ko] body{font-family:Poppins,"Poppins Fallback","Apple SD Gothic Neo",
 html[lang=zh] body{font-family:Poppins,"Poppins Fallback","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-break:strict}
 .lang-menu summary::after,.lang-menu[open] summary::after{position:static;display:block;padding:0;border-radius:0;background:none}
 @media(max-width:640px){.lang-more summary{padding:0 9px 0 8px}.lang-more summary .lang-other-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* Selector con 91 idiomas: panel con buscador y grilla (escritorio) y lista con buscador en el menú del celular */
+.lang-more .lmo-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:70;width:min(560px,calc(100vw - 40px));padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--deep)}
+.lang-more .lmo-panel .lmo-list{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-height:min(420px,62vh);overflow:auto;min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overscroll-behavior:contain}
+.lang-more .lmo-panel .lmo-list a{padding:9px 11px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-more .lmo-panel .lmo-list a[hidden],.lang-menu .lm-list a[hidden]{display:none}
+.lang-find{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 12px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--wash);color:var(--muted)}
+.lang-find svg{width:15px;height:15px;flex:none}
+.lang-find input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:13.5px}
+.lang-find:focus-within{border-color:var(--accent)}
+.lang-menu .lm-list{max-height:min(70vh,520px);overflow:auto;overscroll-behavior:contain;min-width:210px}
+.lang-menu .lm-list .lang-find{margin:6px 4px 6px}
+@media(max-width:760px){.lang-more .lmo-panel .lmo-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lang-toggle .lt{white-space:nowrap}
+
+/* Derecha a izquierda (árabe, hebreo, persa, urdu, pastún, sindhi) */
+html[dir=rtl] body{font-family:Poppins,"Poppins Fallback","Segoe UI","Noto Sans Arabic","Noto Sans Hebrew",Tahoma,sans-serif}
+html[dir=rtl] .lang-more .lmo-panel,html[dir=rtl] .lang-menu .lm-list{right:auto;left:0}
+html[dir=rtl] .lang-toggle,html[dir=rtl] .lt,html[dir=rtl] .video-canvas{direction:ltr}
+html[lang=zh-TW] body{font-family:Poppins,"Poppins Fallback","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-break:strict}
+html[lang=th] body,html[lang=lo] body,html[lang=km] body,html[lang=my] body{line-height:1.75}
+
+/* Idiomas con textos largos (tamil, malayalam, etc.): en celular el botón de contacto pasa a dos líneas en vez de salirse,
+   y las palabras muy largas de los títulos pueden cortarse para no ensanchar la página */
+@media(max-width:460px){.site-header .nav-right{min-width:0}.site-header .nav-right .pill-button{white-space:normal;max-width:clamp(92px,34vw,150px);line-height:1.2;text-align:center;padding-top:7px;padding-bottom:7px;gap:6px}}
+html:is([lang=ml],[lang=ta],[lang=te],[lang=kn],[lang=si],[lang=mr],[lang=gu],[lang=or],[lang=pa],[lang=bn],[lang=as],[lang=ka],[lang=hy],[lang=am]) :is(h1,h2,h3,.lead,strong,b,.pill-button){overflow-wrap:anywhere}

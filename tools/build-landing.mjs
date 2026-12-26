@@ -9,7 +9,7 @@ import { toLang, LANGS } from './site-paths.mjs';
 import { SERVICES as SERVICE_PAGES } from './content/services.mjs';
 import { langScript, langSwitch } from './lang-redirect.mjs';
 import { analyticsScript } from './analytics.mjs';
-import { EXTRA, isExtra, tr, deepTr, NAME, LOCALE, scriptStrings, clientDict, checkMissing } from './i18n.mjs';
+import { EXTRA, MAIN, isExtra, tr, deepTr, NAME, LOCALE, HL, textDir, scriptStrings, clientDict, checkMissing } from './i18n.mjs';
 
 const SITE = 'https://afiches.net';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -204,7 +204,7 @@ function headTags(lang) {
   return [
     `<meta name="description" content="${esc(m.description)}">`,
     `<link rel="canonical" href="${url}">`,
-    ...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${URLS[l]}">`),
+    ...LANGS.map(l => `<link rel="alternate" hreflang="${HL(l)}" href="${URLS[l]}">`),
     `<link rel="alternate" hreflang="x-default" href="${URLS.en}">`,
     `<meta name="author" content="Afiches">`,
     `<meta name="theme-color" content="#f97316">`,
@@ -217,7 +217,7 @@ function headTags(lang) {
     `<meta property="og:image" content="${m.ogImage}">`,
     `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
     `<meta property="og:image:alt" content="${esc(m.ogAlt)}">`,
-    `<meta property="og:locale" content="${m.locale}">${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" content="${META[l].locale}">`).join('')}`,
+    `<meta property="og:locale" content="${m.locale}">${MAIN.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" content="${META[l].locale}">`).join('')}`,
     `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@AfichesAC">`,
     `<meta name="twitter:title" content="${esc(m.title)}"><meta name="twitter:description" content="${esc(m.description)}"><meta name="twitter:image" content="${m.ogImage}">`,
   ].join('\n');
@@ -241,7 +241,7 @@ const ARIA_FR = { 'Seguí explorando Afiches': 'Continuez à explorer Afiches',
 
 function build(lang) {
   let h = keepLang(tpl, lang);
-  h = h.replace(/<html lang="es"/, `<html lang="${lang}"`);
+  h = h.replace(/<html lang="es"/, `<html lang="${HL(lang)}"${textDir(lang) === 'rtl' ? ' dir="rtl"' : ''}`);
   h = h.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="index,follow,max-image-preview:large">');
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(META[lang].title)}</title>\n${headTags(lang)}`);
   // cada idioma vive en su URL; el idioma del navegador (o la elección del botón ES/EN) decide a cuál ir (ver lang-redirect.mjs)
@@ -254,8 +254,8 @@ function build(lang) {
   h = h.replace(/<p class="local-note">[\s\S]*?<\/p>/g, '');
   h = h.replace(/<div class="report-grid" id="report-grid">[\s\S]*?<\/div>/, `<div class="report-grid" id="report-grid">${studyCards(lang)}</div>`);
   if (lang !== 'es') {
-    // el video del entrevistador de IA está en cada idioma: afiches-ia-<idioma>.mp4 y .jpg (el video en español es afiches-ia.mp4)
-    h = h.replace('src="/videos/afiches-ia.mp4?v=3"', `src="/videos/afiches-ia-${lang}.mp4?v=3"`); h = h.replace('poster="/videos/afiches-ia-es.jpg?v=3"', `poster="/videos/afiches-ia-${lang}.jpg?v=3"`);
+    // el video del entrevistador de IA está en cada idioma: afiches-ia-<idioma>.mp4 y .webp (portada) (el video en español es afiches-ia.mp4)
+    h = h.replace('src="/videos/afiches-ia.mp4?v=3"', `src="/videos/afiches-ia-${lang}.mp4?v=3"`); h = h.replace('poster="/videos/afiches-ia-es.webp?v=4"', `poster="/videos/afiches-ia-${lang}.webp?v=4"`);
     h = toLang(h, lang);
     const aria = isExtra(lang) ? Object.fromEntries(Object.entries(ARIA_EN).map(([a, b]) => [a, tr(lang, b)])) : { en: ARIA_EN, pt: ARIA_PT, fr: ARIA_FR }[lang];
     for (const [a, b] of Object.entries(aria)) h = h.split(`aria-label="${a}"`).join(`aria-label="${b}"`).split(`alt="${a}"`).join(`alt="${b}"`);
@@ -293,7 +293,7 @@ Los informes se acceden en ${URLS.es}#estudios (requiere dejar un mail).
 ${TEAM.map(p => `- **${p.name}**, ${p.es[0]}. ${p.es[1]}`).join('\n')}
 
 ## Contacto
-- Web: ${URLS.es} (español), ${URLS.en} (English), ${URLS.pt} (Português), ${URLS.fr} (Français), ${EXTRA.map(l => `${URLS[l]} (${NAME[l]})`).join(', ')}
+- Web: ${URLS.es} (español), ${URLS.en} (English), ${URLS.pt} (Português), ${URLS.fr} (Français), y otros ${EXTRA.length} idiomas en ${SITE}/<código>/ (por ejemplo ${URLS.de}, ${URLS.ja}, ${URLS.ar})
 - Mail: info@afiches.net
 - LinkedIn: ${SOCIAL[0]}
 - Instagram: ${SOCIAL[1]}
@@ -330,8 +330,6 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${LANGS.map(l => `  <url>
     <loc>${URLS[l]}</loc>
     <lastmod>${TODAY}</lastmod>
-${LANGS.map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${URLS[k]}"/>`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${URLS.en}"/>
   </url>`).join('\n')}
 </urlset>
 `;

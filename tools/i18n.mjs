@@ -1,7 +1,7 @@
 // Idiomas del sitio.
 // - MAIN: los cuatro idiomas principales (es, en, pt, fr). Sus textos viven en la plantilla y en tools/content/*.mjs
 //   (<span class="es|en|pt|fr">, t('es','en','pt','fr'), bloques es/en/pt/fr).
-// - EXTRA: idiomas sumados después (alemán, italiano, neerlandés, polaco, japonés, coreano y chino simplificado).
+// - EXTRA: los otros 87 idiomas (tabla TABLE más abajo), los mismos que tienen video del entrevistador de IA.
 //   No tienen texto propio en la plantilla: cada uno tiene un diccionario tools/content/i18n/<idioma>.json
 //   con la forma { "texto en inglés": "traducción" }. El build toma el texto en inglés de cada lugar y lo traduce
 //   con ese diccionario (spans de la plantilla, textos de los scripts, servicios, informes, preguntas, interfaz).
@@ -11,26 +11,56 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Tabla de idiomas: código (es también la carpeta de la URL), nombre en su idioma, nombre en inglés, locale de og:locale
+// y si se escribe de derecha a izquierda. El orden de los extra es el del selector (por nombre en inglés).
+const TABLE = [
+  ['es', 'Español', 'Spanish', 'es_AR'], ['en', 'English', 'English', 'en_US'], ['pt', 'Português', 'Portuguese', 'pt_BR'], ['fr', 'Français', 'French', 'fr_FR'],
+  ['af', 'Afrikaans', 'Afrikaans', 'af_ZA'], ['sq', 'Shqip', 'Albanian', 'sq_AL'], ['am', 'አማርኛ', 'Amharic', 'am_ET'], ['ar', 'العربية', 'Arabic', 'ar_AR', 1],
+  ['hy', 'Հայերեն', 'Armenian', 'hy_AM'], ['as', 'অসমীয়া', 'Assamese', 'as_IN'], ['az', 'Azərbaycanca', 'Azerbaijani', 'az_AZ'], ['be', 'Беларуская', 'Belarusian', 'be_BY'],
+  ['bn', 'বাংলা', 'Bengali', 'bn_BD'], ['bho', 'भोजपुरी', 'Bhojpuri', 'bho_IN'], ['bg', 'Български', 'Bulgarian', 'bg_BG'], ['my', 'မြန်မာ', 'Burmese', 'my_MM'],
+  ['ca', 'Català', 'Catalan', 'ca_ES'], ['ceb', 'Cebuano', 'Cebuano', 'ceb_PH'], ['zh', '简体中文', 'Chinese (Simplified)', 'zh_CN'], ['zh-tw', '繁體中文', 'Chinese (Traditional)', 'zh_TW'],
+  ['hr', 'Hrvatski', 'Croatian', 'hr_HR'], ['cs', 'Čeština', 'Czech', 'cs_CZ'], ['da', 'Dansk', 'Danish', 'da_DK'], ['nl', 'Nederlands', 'Dutch', 'nl_NL'],
+  ['et', 'Eesti', 'Estonian', 'et_EE'], ['fil', 'Filipino', 'Filipino', 'tl_PH'], ['fi', 'Suomi', 'Finnish', 'fi_FI'], ['gl', 'Galego', 'Galician', 'gl_ES'],
+  ['ka', 'ქართული', 'Georgian', 'ka_GE'], ['de', 'Deutsch', 'German', 'de_DE'], ['el', 'Ελληνικά', 'Greek', 'el_GR'], ['gu', 'ગુજરાતી', 'Gujarati', 'gu_IN'],
+  ['ha', 'Hausa', 'Hausa', 'ha_NG'], ['he', 'עברית', 'Hebrew', 'he_IL', 1], ['hi', 'हिन्दी', 'Hindi', 'hi_IN'], ['hu', 'Magyar', 'Hungarian', 'hu_HU'],
+  ['ig', 'Igbo', 'Igbo', 'ig_NG'], ['id', 'Bahasa Indonesia', 'Indonesian', 'id_ID'], ['it', 'Italiano', 'Italian', 'it_IT'], ['ja', '日本語', 'Japanese', 'ja_JP'],
+  ['jv', 'Basa Jawa', 'Javanese', 'jv_ID'], ['kn', 'ಕನ್ನಡ', 'Kannada', 'kn_IN'], ['kk', 'Қазақ тілі', 'Kazakh', 'kk_KZ'], ['km', 'ខ្មែរ', 'Khmer', 'km_KH'],
+  ['rw', 'Kinyarwanda', 'Kinyarwanda', 'rw_RW'], ['ko', '한국어', 'Korean', 'ko_KR'], ['ku', 'Kurdî', 'Kurdish', 'ku_TR'], ['ky', 'Кыргызча', 'Kyrgyz', 'ky_KG'],
+  ['lo', 'ລາວ', 'Lao', 'lo_LA'], ['lv', 'Latviešu', 'Latvian', 'lv_LV'], ['lt', 'Lietuvių', 'Lithuanian', 'lt_LT'], ['mk', 'Македонски', 'Macedonian', 'mk_MK'],
+  ['mai', 'मैथिली', 'Maithili', 'mai_IN'], ['mg', 'Malagasy', 'Malagasy', 'mg_MG'], ['ms', 'Bahasa Melayu', 'Malay', 'ms_MY'], ['ml', 'മലയാളം', 'Malayalam', 'ml_IN'],
+  ['mr', 'मराठी', 'Marathi', 'mr_IN'], ['mn', 'Монгол', 'Mongolian', 'mn_MN'], ['ne', 'नेपाली', 'Nepali', 'ne_NP'], ['pcm', 'Naijá', 'Nigerian Pidgin', 'pcm_NG'],
+  ['nb', 'Norsk', 'Norwegian', 'nb_NO'], ['or', 'ଓଡ଼ିଆ', 'Odia', 'or_IN'], ['om', 'Afaan Oromoo', 'Oromo', 'om_ET'], ['ps', 'پښتو', 'Pashto', 'ps_AF', 1],
+  ['fa', 'فارسی', 'Persian', 'fa_IR', 1], ['pl', 'Polski', 'Polish', 'pl_PL'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi', 'pa_IN'], ['ro', 'Română', 'Romanian', 'ro_RO'],
+  ['ru', 'Русский', 'Russian', 'ru_RU'], ['sr', 'Српски', 'Serbian', 'sr_RS'], ['sn', 'chiShona', 'Shona', 'sn_ZW'], ['sd', 'سنڌي', 'Sindhi', 'sd_PK', 1],
+  ['si', 'සිංහල', 'Sinhala', 'si_LK'], ['sk', 'Slovenčina', 'Slovak', 'sk_SK'], ['sl', 'Slovenščina', 'Slovenian', 'sl_SI'], ['so', 'Soomaali', 'Somali', 'so_SO'],
+  ['st', 'Sesotho', 'Sotho', 'st_ZA'], ['su', 'Basa Sunda', 'Sundanese', 'su_ID'], ['sw', 'Kiswahili', 'Swahili', 'sw_KE'], ['sv', 'Svenska', 'Swedish', 'sv_SE'],
+  ['ta', 'தமிழ்', 'Tamil', 'ta_IN'], ['te', 'తెలుగు', 'Telugu', 'te_IN'], ['th', 'ไทย', 'Thai', 'th_TH'], ['tr', 'Türkçe', 'Turkish', 'tr_TR'],
+  ['uk', 'Українська', 'Ukrainian', 'uk_UA'], ['ur', 'اردو', 'Urdu', 'ur_PK', 1], ['uz', 'Oʻzbekcha', 'Uzbek', 'uz_UZ'], ['vi', 'Tiếng Việt', 'Vietnamese', 'vi_VN'],
+  ['xh', 'isiXhosa', 'Xhosa', 'xh_ZA'], ['yo', 'Yorùbá', 'Yoruba', 'yo_NG'], ['zu', 'isiZulu', 'Zulu', 'zu_ZA'],
+];
 export const MAIN = ['es', 'en', 'pt', 'fr'];
-export const EXTRA = ['de', 'it', 'nl', 'pl', 'ja', 'ko', 'zh'];
-export const LANGS = [...MAIN, ...EXTRA];
+export const LANGS = TABLE.map(r => r[0]);
+export const EXTRA = LANGS.filter(l => !MAIN.includes(l));
 export const isExtra = l => EXTRA.includes(l);
-
-// nombre de cada idioma en su propio idioma (selector)
-export const NAME = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', ja: '日本語', ko: '한국어', zh: '简体中文' };
-export const LOCALE = { es: 'es_AR', en: 'en_US', pt: 'pt_BR', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', nl: 'nl_NL', pl: 'pl_PL', ja: 'ja_JP', ko: 'ko_KR', zh: 'zh_CN' };
-// "Otros idiomas" en cada idioma (el selector lo muestra en el idioma del navegador; si no está, en inglés)
-export const OTHER = { es: 'Otros idiomas', en: 'Other languages', pt: 'Outros idiomas', fr: 'Autres langues', de: 'Weitere Sprachen', it: 'Altre lingue', nl: 'Andere talen', pl: 'Inne języki', ja: 'その他の言語', ko: '다른 언어', zh: '其他语言' };
-// "Idioma" (etiqueta accesible del grupo)
-export const GROUP = { es: 'Idioma', en: 'Language', pt: 'Idioma', fr: 'Langue', de: 'Sprache', it: 'Lingua', nl: 'Taal', pl: 'Język', ja: '言語', ko: '언어', zh: '语言' };
+// nombre de cada idioma en su propio idioma (selector) y en inglés (búsqueda del selector)
+export const NAME = Object.fromEntries(TABLE.map(r => [r[0], r[1]]));
+export const NAME_EN = Object.fromEntries(TABLE.map(r => [r[0], r[2]]));
+export const LOCALE = Object.fromEntries(TABLE.map(r => [r[0], r[3]]));
+export const RTL = TABLE.filter(r => r[4]).map(r => r[0]);
+export const textDir = l => (RTL.includes(l) ? 'rtl' : 'ltr');
+// código para lang="" y hreflang (zh-tw → zh-TW)
+export const HL = l => (l === 'zh-tw' ? 'zh-TW' : l);
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const dir = path.join(here, 'content', 'i18n');
+const i18nDir = path.join(here, 'content', 'i18n');
 const DICT = {};
-for (const l of EXTRA) {
-  const f = path.join(dir, `${l}.json`);
+// cada diccionario se lee recién cuando se lo necesita (así un archivo a medio escribir de otro idioma no frena nada)
+function dict(l) {
+  if (l in DICT) return DICT[l];
+  const f = path.join(i18nDir, `${l}.json`);
   try { DICT[l] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; }
-  catch (e) { if (!process.env.I18N_ALLOW_MISSING) throw new Error(`${f} no es un JSON válido: ${e.message}`); DICT[l] = {}; }
+  catch (e) { if (!process.env.I18N_ALLOW_MISSING && !process.env.CF_PAGES) throw new Error(`${f} no es un JSON válido: ${e.message}`); DICT[l] = {}; }
+  return DICT[l];
 }
 
 const missing = new Map(); // texto en inglés -> Set(idiomas)
@@ -38,7 +68,7 @@ const missing = new Map(); // texto en inglés -> Set(idiomas)
 export function tr(lang, en) {
   if (Array.isArray(en)) return en.map(x => tr(lang, x));
   if (en == null || typeof en !== 'string' || en.trim() === '') return en;
-  const v = DICT[lang]?.[en];
+  const v = dict(lang)[en];
   if (v == null) {
     if (!missing.has(en)) missing.set(en, new Set());
     missing.get(en).add(lang);
@@ -81,6 +111,12 @@ export function scriptStrings(js) {
   return [...out];
 }
 
+// "Otros idiomas", "Idioma" y "Buscar idioma" en cada idioma (los extra salen de su diccionario)
+const UI3 = { 'Other languages': { es: 'Otros idiomas', pt: 'Outros idiomas', fr: 'Autres langues' }, Language: { es: 'Idioma', pt: 'Idioma', fr: 'Langue' }, 'Search language': { es: 'Buscar idioma', pt: 'Buscar idioma', fr: 'Rechercher une langue' } };
+export const ui = (lang, en) => (lang === 'en' ? en : isExtra(lang) ? tr(lang, en) : UI3[en][lang]);
+export const OTHER = new Proxy({}, { get: (_, l) => ui(l, 'Other languages') });
+export const GROUP = new Proxy({}, { get: (_, l) => ui(l, 'Language') });
+
 // diccionario que se manda al navegador (solo los textos de los scripts)
 export function clientDict(lang, keys) {
   return Object.fromEntries(keys.filter(k => k && k.trim()).map(k => [k, tr(lang, k)]).filter(([k, v]) => v !== k));
@@ -88,13 +124,13 @@ export function clientDict(lang, keys) {
 
 // al final de cada build: si faltan traducciones, se listan en _faltan.json (sumando lo que haya de otro build)
 export function checkMissing(where) {
-  const f = path.join(dir, '_faltan.json');
+  const f = path.join(i18nDir, '_faltan.json');
   let prev = {};
   if (fs.existsSync(f)) { try { prev = JSON.parse(fs.readFileSync(f, 'utf8')); } catch {} }
   if (where === 'build-landing') prev = {};
   for (const [en, ls] of missing) prev[en] = [...new Set([...(prev[en] || []), ...ls])];
   if (!Object.keys(prev).length) { if (fs.existsSync(f)) fs.rmSync(f); return; }
-  fs.mkdirSync(dir, { recursive: true });
+  fs.mkdirSync(i18nDir, { recursive: true });
   fs.writeFileSync(f, JSON.stringify(prev, null, 1));
   const msg = `Faltan ${missing.size} traducciones (${where}); ver tools/content/i18n/_faltan.json`;
   // En la compu el build se frena para que no se publique un texto sin traducir. En Cloudflare (CF_PAGES) no se frena
