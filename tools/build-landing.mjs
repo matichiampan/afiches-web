@@ -255,7 +255,7 @@ function build(lang) {
   h = h.replace(/<div class="report-grid" id="report-grid">[\s\S]*?<\/div>/, `<div class="report-grid" id="report-grid">${studyCards(lang)}</div>`);
   if (lang !== 'es') {
     // el video del entrevistador de IA está en cada idioma: afiches-ia-<idioma>.mp4 y .webp (portada) (el video en español es afiches-ia.mp4)
-    h = h.replace('src="/videos/afiches-ia.mp4?v=3"', `src="/videos/afiches-ia-${lang}.mp4?v=3"`); h = h.replace('poster="/videos/afiches-ia-es.webp?v=4"', `poster="/videos/afiches-ia-${lang}.webp?v=4"`);
+    h = h.replace('src="/videos/afiches-ia.mp4?v=5"', `src="/videos/afiches-ia-${lang}.mp4?v=5"`); h = h.replace('poster="/videos/afiches-ia-es.webp?v=5"', `poster="/videos/afiches-ia-${lang}.webp?v=5"`);
     h = toLang(h, lang);
     const aria = isExtra(lang) ? Object.fromEntries(Object.entries(ARIA_EN).map(([a, b]) => [a, tr(lang, b)])) : { en: ARIA_EN, pt: ARIA_PT, fr: ARIA_FR }[lang];
     for (const [a, b] of Object.entries(aria)) h = h.split(`aria-label="${a}"`).join(`aria-label="${b}"`).split(`alt="${a}"`).join(`alt="${b}"`);
