@@ -2,6 +2,7 @@
 // public/direccion-episto.html. Salida: public/sitio/ (index.html, en/index.html,
 // robots.txt, sitemap.xml, llms.txt). Al publicar, el contenido de sitio/ va a la raíz.
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reports, listedReports } from '../src/data/reports.js';
@@ -252,6 +253,13 @@ function build(lang) {
   h = h.replace(/<button class="lang-toggle" type="button" aria-label="Cambiar idioma">([\s\S]*?)<\/button>/, () => langSwitch(lang, PATHS));
   h = h.replace(/placeholder="[^"]*" data-ph-es="([^"]*)" data-ph-en="([^"]*)" data-ph-pt="([^"]*)" data-ph-fr="([^"]*)"/g, (_, es, en, pt, fr) => `placeholder="${T(lang, es, en, pt, fr)}"`);
   h = h.replace(/<p class="local-note">[\s\S]*?<\/p>/g, '');
+  // el dashboard de muestra tiene una versión por idioma (ver build-demo-tv.mjs)
+  if (lang !== 'es') {
+    const f = new URL(`./content/demo-tv/${lang}.json`, import.meta.url);
+    const titulo = (fsSync.existsSync(f) && JSON.parse(fsSync.readFileSync(f, 'utf8')).titulo) || 'TV and streaming';
+    h = h.split('"/dashboards/demo-television"').join(`"/dashboards/demo-television-${lang}"`)
+      .replace(/(<iframe class="md-frame"[^>]*?) title="[^"]*" lang="es"/, (_, a) => `${a} title="Dashboard: ${esc(titulo)}" lang="${HL(lang)}"`);
+  }
   h = h.replace(/<div class="report-grid" id="report-grid">[\s\S]*?<\/div>/, `<div class="report-grid" id="report-grid">${studyCards(lang)}</div>`);
   if (lang !== 'es') {
     // el video del entrevistador de IA está en cada idioma: afiches-ia-<idioma>.mp4 y .webp (portada) (el video en español es afiches-ia.mp4)

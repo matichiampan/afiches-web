@@ -1,0 +1,887 @@
+[
+ {
+  "clave": "mujer",
+  "es": "Mujer",
+  "en": "Women"
+ },
+ {
+  "clave": "varon",
+  "es": "Varón",
+  "en": "Men"
+ },
+ {
+  "clave": "e1",
+  "es": "16 a 29 años",
+  "en": "16 to 29 years"
+ },
+ {
+  "clave": "e2",
+  "es": "30 a 44 años",
+  "en": "30 to 44 years"
+ },
+ {
+  "clave": "e3",
+  "es": "45 a 59 años",
+  "en": "45 to 59 years"
+ },
+ {
+  "clave": "e4",
+  "es": "60 años o más",
+  "en": "60 years or older"
+ },
+ {
+  "clave": "alto",
+  "es": "Alto",
+  "en": "High"
+ },
+ {
+  "clave": "medio",
+  "es": "Medio",
+  "en": "Middle"
+ },
+ {
+  "clave": "bajo",
+  "es": "Bajo",
+  "en": "Low"
+ },
+ {
+  "clave": "c_ambas",
+  "es": "Tele y plataformas",
+  "en": "TV and streaming"
+ },
+ {
+  "clave": "c_plat",
+  "es": "Solo plataformas",
+  "en": "Streaming only"
+ },
+ {
+  "clave": "c_tele",
+  "es": "Solo tele",
+  "en": "TV only"
+ },
+ {
+  "clave": "c_nada",
+  "es": "Ninguna de las dos",
+  "en": "Neither"
+ },
+ {
+  "clave": "k_aire",
+  "es": "Canales de aire",
+  "en": "Free-to-air channels"
+ },
+ {
+  "clave": "k_noti",
+  "es": "Canales de noticias",
+  "en": "News channels"
+ },
+ {
+  "clave": "k_dep",
+  "es": "Canales de deportes",
+  "en": "Sports channels"
+ },
+ {
+  "clave": "k_series",
+  "es": "Canales de series y cine",
+  "en": "Series and movie channels"
+ },
+ {
+  "clave": "k_inf",
+  "es": "Canales infantiles",
+  "en": "Kids’ channels"
+ },
+ {
+  "clave": "k_nada",
+  "es": "Ninguno de estos",
+  "en": "None of these"
+ },
+ {
+  "clave": "otros_canales",
+  "es": "Otros canales de cable o aire",
+  "en": "Other cable or free-to-air channels"
+ },
+ {
+  "clave": "no_tele",
+  "es": "No miro televisión",
+  "en": "I don’t watch TV"
+ },
+ {
+  "clave": "sin_resp",
+  "es": "Sin respuesta",
+  "en": "No answer"
+ },
+ {
+  "clave": "no_plat",
+  "es": "No uso plataformas de streaming",
+  "en": "I don’t use streaming platforms"
+ },
+ {
+  "clave": "otras_plat",
+  "es": "Otras plataformas",
+  "en": "Other platforms"
+ },
+ {
+  "clave": "twitch",
+  "es": "Twitch u otros streamings en vivo",
+  "en": "Twitch or other live streaming"
+ },
+ {
+  "clave": "t_noti",
+  "es": "Noticias e información",
+  "en": "News and information"
+ },
+ {
+  "clave": "t_ficc",
+  "es": "Ficción",
+  "en": "Fiction"
+ },
+ {
+  "clave": "t_entr",
+  "es": "Entretenimiento y música",
+  "en": "Entertainment and music"
+ },
+ {
+  "clave": "t_dep",
+  "es": "Deportes",
+  "en": "Sports"
+ },
+ {
+  "clave": "t_cult",
+  "es": "Cultura y aprendizaje",
+  "en": "Culture and learning"
+ },
+ {
+  "clave": "t_otros",
+  "es": "Otros temas",
+  "en": "Other topics"
+ },
+ {
+  "clave": "s_series",
+  "es": "Series y películas",
+  "en": "Series and movies"
+ },
+ {
+  "clave": "s_descon",
+  "es": "Para desconectar",
+  "en": "To unwind"
+ },
+ {
+  "clave": "s_reales",
+  "es": "Historias reales",
+  "en": "True stories"
+ },
+ {
+  "clave": "s_actual",
+  "es": "Noticias y actualidad",
+  "en": "News and current affairs"
+ },
+ {
+  "clave": "s_polit",
+  "es": "Política y economía",
+  "en": "Politics and the economy"
+ },
+ {
+  "clave": "s_confi",
+  "es": "Información confiable",
+  "en": "Reliable information"
+ },
+ {
+  "clave": "s_evitar",
+  "es": "Evitar noticias negativas",
+  "en": "Avoiding negative news"
+ },
+ {
+  "clave": "s_local",
+  "es": "Información práctica y local",
+  "en": "Practical and local information"
+ },
+ {
+  "clave": "s_musica",
+  "es": "Música",
+  "en": "Music"
+ },
+ {
+  "clave": "s_prog",
+  "es": "Programas de entretenimiento",
+  "en": "Entertainment shows"
+ },
+ {
+  "clave": "s_interes",
+  "es": "Intereses personales",
+  "en": "Personal interests"
+ },
+ {
+  "clave": "s_fam",
+  "es": "Infantiles y familiares",
+  "en": "Kids and family content"
+ },
+ {
+  "clave": "s_segui",
+  "es": "Seguimiento deportivo",
+  "en": "Following sports"
+ },
+ {
+  "clave": "s_docu",
+  "es": "Documentales y cultura",
+  "en": "Documentaries and culture"
+ },
+ {
+  "clave": "s_tuto",
+  "es": "Tutoriales",
+  "en": "Tutorials"
+ },
+ {
+  "clave": "s_relig",
+  "es": "Religión y espiritualidad",
+  "en": "Religion and spirituality"
+ },
+ {
+  "clave": "s_compa",
+  "es": "Compañía",
+  "en": "Company at home"
+ },
+ {
+  "clave": "s_demanda",
+  "es": "Contenido a demanda",
+  "en": "On-demand content"
+ },
+ {
+  "clave": "s_poco",
+  "es": "Mira poco o nada",
+  "en": "Watches little or nothing"
+ },
+ {
+  "clave": "titulo",
+  "es": "Televisión y streaming",
+  "en": "TV and streaming"
+ },
+ {
+  "clave": "tab1",
+  "es": "Qué miran",
+  "en": "What they watch"
+ },
+ {
+  "clave": "tab2",
+  "es": "Por qué lo eligen",
+  "en": "Why they choose it"
+ },
+ {
+  "clave": "ficha",
+  "es": "Ficha técnica",
+  "en": "Methodology"
+ },
+ {
+  "clave": "ayuda",
+  "es": "¿Cómo usar?",
+  "en": "How to use it?"
+ },
+ {
+  "clave": "entrevistas",
+  "es": "Entrevistas",
+  "en": "Interviews"
+ },
+ {
+  "clave": "margen",
+  "es": "Margen de error",
+  "en": "Margin of error"
+ },
+ {
+  "clave": "filtros_act",
+  "es": "Filtros activos",
+  "en": "Active filters"
+ },
+ {
+  "clave": "filtros",
+  "es": "Filtros",
+  "en": "Filters"
+ },
+ {
+  "clave": "sacar",
+  "es": "Sacar filtros",
+  "en": "Clear filters"
+ },
+ {
+  "clave": "sexo",
+  "es": "Sexo",
+  "en": "Gender"
+ },
+ {
+  "clave": "edad",
+  "es": "Edad",
+  "en": "Age"
+ },
+ {
+  "clave": "nse",
+  "es": "Nivel socioeconómico",
+  "en": "Socioeconomic level"
+ },
+ {
+  "clave": "g1",
+  "es": "¿Miran tele o plataformas?",
+  "en": "Do they watch TV or streaming platforms?"
+ },
+ {
+  "clave": "g1s",
+  "es": "Canales de televisión y plataformas de streaming que usa",
+  "en": "TV channels and streaming platforms they use"
+ },
+ {
+  "clave": "g2",
+  "es": "¿Qué tipo de canales miran?",
+  "en": "What type of channels do they watch?"
+ },
+ {
+  "clave": "g2s",
+  "es": "Mira al menos un canal de cada grupo (respuesta múltiple)",
+  "en": "Watches at least one channel in each group (multiple answers)"
+ },
+ {
+  "clave": "g3",
+  "es": "¿Qué canales de tele miran?",
+  "en": "Which TV channels do they watch?"
+ },
+ {
+  "clave": "g3s",
+  "es": "Los cinco más mencionados (respuesta múltiple)",
+  "en": "The five most mentioned (multiple answers)"
+ },
+ {
+  "clave": "g4",
+  "es": "¿Qué plataformas usan?",
+  "en": "Which streaming platforms do they use?"
+ },
+ {
+  "clave": "g4s",
+  "es": "Las cinco más mencionadas (respuesta múltiple)",
+  "en": "The five most mentioned (multiple answers)"
+ },
+ {
+  "clave": "base",
+  "es": "Base: {n} casos",
+  "en": "Base: {n} respondents"
+ },
+ {
+  "clave": "multiple",
+  "es": "Respuesta múltiple (suma más de 100%)",
+  "en": "Multiple answers (adds up to more than 100%)"
+ },
+ {
+  "clave": "signif",
+  "es": "Diferencia significativa (95%) frente al resto",
+  "en": "Significant difference (95%) versus the rest"
+ },
+ {
+  "clave": "chica",
+  "es": "Base chica: leer con cautela",
+  "en": "Small base: read with caution"
+ },
+ {
+  "clave": "sin_datos",
+  "es": "Sin datos",
+  "en": "No data"
+ },
+ {
+  "clave": "m_temas",
+  "es": "Temas",
+  "en": "Topics"
+ },
+ {
+  "clave": "m_afin",
+  "es": "Por afinidad",
+  "en": "By affinity"
+ },
+ {
+  "clave": "m_pers",
+  "es": "Personas",
+  "en": "People"
+ },
+ {
+  "clave": "resto",
+  "es": "frente al resto",
+  "en": "versus the rest"
+ },
+ {
+  "clave": "resto_ayuda",
+  "es": "Con un filtro puesto, cada % dice si sube o baja frente al resto de las personas. Solo se marca si la diferencia es significativa al 95%.",
+  "en": "With a filter on, each % shows whether it goes up or down versus everyone else. It is only marked when the difference is significant at 95%."
+ },
+ {
+  "clave": "pintar",
+  "es": "Pintar por",
+  "en": "Color by"
+ },
+ {
+  "clave": "tema",
+  "es": "Tema",
+  "en": "Topic"
+ },
+ {
+  "clave": "alejar",
+  "es": "Alejar",
+  "en": "Zoom out"
+ },
+ {
+  "clave": "acercar_ayuda",
+  "es": "Acercá para ver los subtemas. También con la rueda del mouse o pellizcando.",
+  "en": "Zoom in to see the subtopics. You can also use the mouse wheel or pinch."
+ },
+ {
+  "clave": "ver_todo",
+  "es": "Ver todo",
+  "en": "See all"
+ },
+ {
+  "clave": "rueda",
+  "es": "Para acercar: Ctrl + rueda o los botones + y −",
+  "en": "To zoom: Ctrl + wheel or the + and − buttons"
+ },
+ {
+  "clave": "h_free",
+  "es": "Temas y cómo se dicen juntos",
+  "en": "Topics and how they are mentioned together"
+ },
+ {
+  "clave": "h_free2",
+  "es": "Cada círculo es un tema; las líneas unen los que la misma persona dice juntos. Tocá un tema.",
+  "en": "Each circle is a topic; the lines join topics mentioned by the same person. Tap a topic."
+ },
+ {
+  "clave": "h_grp",
+  "es": "Temas agrupados por afinidad",
+  "en": "Topics grouped by affinity"
+ },
+ {
+  "clave": "h_grp2",
+  "es": "Los temas que se dicen juntos se juntan, y los grupos más afines quedan vecinos.",
+  "en": "Topics mentioned together are grouped, and the most similar groups sit side by side."
+ },
+ {
+  "clave": "h_per",
+  "es": "Cada puntito es una persona",
+  "en": "Each dot is a person"
+ },
+ {
+  "clave": "h_per2",
+  "es": "Quien dice dos temas aparece en los dos. Tocá un puntito para ver todo lo que respondió.",
+  "en": "Someone who mentions two topics appears in both. Tap a dot to see who that person is."
+ },
+ {
+  "clave": "pista_per",
+  "es": "Tocá un puntito para leer todo lo que respondió esa persona, o un tema para pintar a quienes lo dicen.",
+  "en": "Tap a dot to see that person’s profile, or a topic to highlight the people who mention it."
+ },
+ {
+  "clave": "pista",
+  "es": "Tocá un tema para ver de qué se habla adentro, con cuáles va y cómo se cruza con los demás.",
+  "en": "Tap a topic to see what people talk about within it and which other topics go with it."
+ },
+ {
+  "clave": "gr_cult",
+  "es": "Entretenimiento y cultura",
+  "en": "Entertainment and culture"
+ },
+ {
+  "clave": "gr_suelto",
+  "es": "Sin afinidad marcada",
+  "en": "No clear affinity"
+ },
+ {
+  "clave": "tip_dos",
+  "es": "{a} y {b}: los dice juntos el {x}",
+  "en": "{a} and {b}: {x} mention both"
+ },
+ {
+  "clave": "tip_sub",
+  "es": "{s}: {x} de quienes dicen {t}",
+  "en": "{s}: {x} of those who mention {t}"
+ },
+ {
+  "clave": "tip_grupo",
+  "es": "{x} dice al menos uno de estos temas: {t}",
+  "en": "{x} mention at least one of these topics: {t}"
+ },
+ {
+  "clave": "lo_dice",
+  "es": "lo dice",
+  "en": "mention it"
+ },
+ {
+  "clave": "igual",
+  "es": "Igual que el resto",
+  "en": "Same as the rest"
+ },
+ {
+  "clave": "cerrar",
+  "es": "Cerrar",
+  "en": "Close"
+ },
+ {
+  "clave": "acercar",
+  "es": "Acercar",
+  "en": "Zoom in"
+ },
+ {
+  "clave": "ver_pers",
+  "es": "Ver personas",
+  "en": "See people"
+ },
+ {
+  "clave": "adentro",
+  "es": "De qué se habla adentro",
+  "en": "What do they talk about?"
+ },
+ {
+  "clave": "va_con",
+  "es": "Va más con",
+  "en": "Goes most with"
+ },
+ {
+  "clave": "va_con2",
+  "es": "(% que dice los dos)",
+  "en": "(% who mention both)"
+ },
+ {
+  "clave": "tip_va",
+  "es": "{x} de quienes dicen {t}",
+  "en": "{x} of those who mention {t}"
+ },
+ {
+  "clave": "quienes",
+  "es": "Quiénes lo dicen",
+  "en": "Who mentions it?"
+ },
+ {
+  "clave": "en_total",
+  "es": "{x} en el total",
+  "en": "{x} overall"
+ },
+ {
+  "clave": "color",
+  "es": "Color",
+  "en": "Color"
+ },
+ {
+  "clave": "una_pers",
+  "es": "Una persona",
+  "en": "One person"
+ },
+ {
+  "clave": "anterior",
+  "es": "Anterior",
+  "en": "Previous"
+ },
+ {
+  "clave": "otra",
+  "es": "Otra persona de {t}",
+  "en": "Another person from {t}"
+ },
+ {
+  "clave": "entrevista",
+  "es": "La entrevista",
+  "en": "The interview"
+ },
+ {
+  "clave": "resto_enc",
+  "es": "Ver lo que respondió en el resto de la encuesta",
+  "en": "See their answers to the rest of the survey"
+ },
+ {
+  "clave": "f_diseno",
+  "es": "Diseño",
+  "en": "Design"
+ },
+ {
+  "clave": "f_univ",
+  "es": "Universo",
+  "en": "Population"
+ },
+ {
+  "clave": "f_univ2",
+  "es": "Personas de 16 años o más de todo el país.",
+  "en": "People aged 16 or older across Argentina."
+ },
+ {
+  "clave": "f_met",
+  "es": "Método",
+  "en": "Method"
+ },
+ {
+  "clave": "f_met2",
+  "es": "Encuesta online con entrevistador IA.",
+  "en": "Online survey with an AI interviewer."
+ },
+ {
+  "clave": "f_campo",
+  "es": "Campo",
+  "en": "Fieldwork"
+ },
+ {
+  "clave": "f_campo2",
+  "es": "Octubre de 2026.",
+  "en": "October 2026."
+ },
+ {
+  "clave": "f_mues",
+  "es": "Muestra",
+  "en": "Sample"
+ },
+ {
+  "clave": "f_mues2",
+  "es": "846 casos. Margen de error de ±3,4% para el total con un 95% de confianza.",
+  "en": "846 respondents. Margin of error of ±3.4% for the total at a 95% confidence level."
+ },
+ {
+  "clave": "f_pond",
+  "es": "Ponderación",
+  "en": "Weighting"
+ },
+ {
+  "clave": "f_pond2",
+  "es": "Resultados ponderados.",
+  "en": "Weighted results."
+ },
+ {
+  "clave": "f_abierta",
+  "es": "Pregunta abierta",
+  "en": "Open-ended question"
+ },
+ {
+  "clave": "f_base",
+  "es": "Base",
+  "en": "Base"
+ },
+ {
+  "clave": "f_base2",
+  "es": "799 casos con respuesta.",
+  "en": "799 respondents who answered."
+ },
+ {
+  "clave": "f_cod",
+  "es": "Codificación",
+  "en": "Coding"
+ },
+ {
+  "clave": "f_cod2",
+  "es": "Una persona puede mencionar varios temas.",
+  "en": "One person can mention several topics."
+ },
+ {
+  "clave": "f_lect",
+  "es": "Lectura de los gráficos",
+  "en": "How to read the charts"
+ },
+ {
+  "clave": "f_sig",
+  "es": "Significancia",
+  "en": "Significance"
+ },
+ {
+  "clave": "f_sig2",
+  "es": "Con filtros activos, ▲▼ marcan diferencias significativas al 95% entre la selección y el resto.",
+  "en": "With filters on, ▲▼ mark differences between the selection and the rest that are significant at 95%."
+ },
+ {
+  "clave": "f_nse2",
+  "es": "Alto: ABC1 y C2. Medio: C3. Bajo: D1 y D2.",
+  "en": "High: ABC1 and C2. Middle: C3. Low: D1 and D2."
+ },
+ {
+  "clave": "d_tit",
+  "es": "Demografía de la muestra",
+  "en": "Sample demographics"
+ },
+ {
+  "clave": "d_sub",
+  "es": "Composición ponderada de las personas que respondieron, con los filtros que tengas puestos.",
+  "en": "Weighted breakdown of the people who answered, with any filters you have on."
+ },
+ {
+  "clave": "a_tit",
+  "es": "¿Cómo usar este tablero?",
+  "en": "How do you use this dashboard?"
+ },
+ {
+  "clave": "a1",
+  "es": "Elegí sexo, edad o nivel socioeconómico y todos los resultados cambian al instante.",
+  "en": "Choose gender, age or socioeconomic level and all the results change instantly."
+ },
+ {
+  "clave": "a2",
+  "es": "Cada gráfico muestra qué porcentaje de las personas eligió cada respuesta.",
+  "en": "Each chart shows the percentage of people who chose each answer."
+ },
+ {
+  "clave": "a3",
+  "es": "Cada círculo es un tema y las líneas unen los que menciona una misma persona. Tocá un tema para ver sus subtemas y frases textuales. También podés agruparlos por afinidad.",
+  "en": "Each circle is a topic and the lines join topics mentioned by the same person. Tap a topic to see its subtopics and real quotes. You can also group them by affinity."
+ },
+ {
+  "clave": "a4",
+  "es": "Cada puntito es una persona. Tocalo para ver quién es y qué temas mencionó.",
+  "en": "Each dot is a person. Tap it to see who they are and which topics they mentioned."
+ },
+ {
+  "clave": "entendido",
+  "es": "Entendido",
+  "en": "Got it"
+ },
+ {
+  "clave": "q_T0008_s_series",
+  "es": "Un poco de misterio y ver como utilizan distintos recursos para descubrir la verdad",
+  "en": "A bit of mystery, and seeing how they use different resources to find out the truth"
+ },
+ {
+  "clave": "q_T0792_s_series",
+  "es": "suelo ver terror o pelis q te hacen reflexionar y pensar las cosas supongo q veo porwue me gusta",
+  "en": "I usually watch horror or movies that make you reflect and think about things, I guess I watch them because I like them"
+ },
+ {
+  "clave": "q_T0260_s_descon",
+  "es": "El entretenimiento me permite distraerme un rato cuando la realidad es complicada",
+  "en": "Entertainment lets me take my mind off things for a while when reality is complicated"
+ },
+ {
+  "clave": "q_T0793_s_descon",
+  "es": "veo películas en plataformas como disney y netflix para pasar un buen momento",
+  "en": "I watch movies on platforms like Disney and Netflix to have a good time"
+ },
+ {
+  "clave": "q_T0034_s_reales",
+  "es": "Películas basadas en hechos reales, porque me interesan",
+  "en": "Movies based on true events, because they interest me"
+ },
+ {
+  "clave": "q_T0809_s_reales",
+  "es": "con lo basado en hechos reales es por la trama de lo que sucedio",
+  "en": "With things based on true events, it’s for the plot of what happened"
+ },
+ {
+  "clave": "q_T0021_s_actual",
+  "es": "Noticiero,para estar al tanto de lo que pasa en el mundo",
+  "en": "The news, to keep up with what is happening in the world"
+ },
+ {
+  "clave": "q_T0806_s_actual",
+  "es": "noticias, para estar al tanto",
+  "en": "News, to stay up to date"
+ },
+ {
+  "clave": "q_T0208_s_polit",
+  "es": "La actualidad política porque es necesario estar informado de lo que sucede en el país",
+  "en": "Current politics, because you need to be informed about what is happening in the country"
+ },
+ {
+  "clave": "q_T0401_s_polit",
+  "es": "Me informan sobre los acontecimientos políticos y sociales de la Argentina y el mundo",
+  "en": "They inform me about political and social events in Argentina and the world"
+ },
+ {
+  "clave": "q_T0221_s_confi",
+  "es": "Por eso veo varios canales para formar una opinión.",
+  "en": "That’s why I watch several channels to form an opinion."
+ },
+ {
+  "clave": "q_T0465_s_confi",
+  "es": "Confío en los periodistas",
+  "en": "I trust the journalists"
+ },
+ {
+  "clave": "q_T0586_s_evitar",
+  "es": "Estoy tratando de no mirar tanta televisión y tanta mala onda de los noticieros",
+  "en": "I’m trying not to watch so much TV and so many bad vibes from the news"
+ },
+ {
+  "clave": "q_T0723_s_evitar",
+  "es": "Porque las noticias me cansaron",
+  "en": "Because I got tired of the news"
+ },
+ {
+  "clave": "q_T0560_s_local",
+  "es": "El clima y ver como están las ciudades y pueblos vecinos",
+  "en": "The weather, and seeing how the neighboring cities and towns are doing"
+ },
+ {
+  "clave": "q_T0802_s_local",
+  "es": "C5n solo lo miro para informarme del trafico y nada mas",
+  "en": "I only watch C5N to find out about the traffic and nothing else"
+ },
+ {
+  "clave": "q_T0035_s_musica",
+  "es": "Musica cristiana escucho me hace bien,mientras hago las tareas del hogar",
+  "en": "I listen to Christian music, it does me good while I do the housework"
+ },
+ {
+  "clave": "q_T0802_s_musica",
+  "es": "La música me ayuda a hacer mi dia mas comodo",
+  "en": "Music helps make my day more comfortable"
+ },
+ {
+  "clave": "q_T0411_s_prog",
+  "es": "Los de preguntas y respuestas. Me gusta interactuar",
+  "en": "Quiz shows. I like to interact"
+ },
+ {
+  "clave": "q_T0598_s_prog",
+  "es": "Cortar por Lozano, es entretenido",
+  "en": "Cortá por Lozano, it’s entertaining"
+ },
+ {
+  "clave": "q_T0437_s_interes",
+  "es": "Me relajan. Me dan ideas de hacer cosa nuevas",
+  "en": "They relax me. They give me ideas for doing new things"
+ },
+ {
+  "clave": "q_T0829_s_interes",
+  "es": "Anime, gameplay y temas de actualidad referentes a ciencia y conducta social. Meramente porque me interesa",
+  "en": "Anime, gameplay and current topics about science and social behavior. Simply because it interests me"
+ },
+ {
+  "clave": "q_T0808_s_fam",
+  "es": "Que mi hija se entretiene y a su vez le gusta",
+  "en": "That my daughter is entertained and also likes it"
+ },
+ {
+  "clave": "q_T0733_s_fam",
+  "es": "Me gustan ver cosas en familia",
+  "en": "I like watching things as a family"
+ },
+ {
+  "clave": "q_T0120_s_segui",
+  "es": "Me gusta el deporte en general y disfruto de eso",
+  "en": "I like sports in general and I enjoy that"
+ },
+ {
+  "clave": "q_T0293_s_segui",
+  "es": "Veo deportes porque me gusta el fútbol",
+  "en": "I watch sports because I like soccer"
+ },
+ {
+  "clave": "q_T0103_s_docu",
+  "es": "Mucho contenido relacionado con la ciencia y la exploración espacial.",
+  "en": "A lot of content related to science and space exploration."
+ },
+ {
+  "clave": "q_T0816_s_docu",
+  "es": "Me entretiene bastante ver ya sean documentales",
+  "en": "I find documentaries quite entertaining to watch"
+ },
+ {
+  "clave": "q_T0513_s_tuto",
+  "es": "Hay muchas capacitaciones de IA gratis en youtube",
+  "en": "There are many free AI courses on YouTube"
+ },
+ {
+  "clave": "q_T0538_s_tuto",
+  "es": "Que me generen ideas de trabajo, o hagan que mi día a día sea más productivo",
+  "en": "That they give me ideas for work, or make my day-to-day more productive"
+ },
+ {
+  "clave": "q_T0758_s_relig",
+  "es": "Me gustan los mensajes a través de los hombres de Dios",
+  "en": "I like the messages through men of God"
+ },
+ {
+  "clave": "q_T0842_s_relig",
+  "es": "Todo lo que hable de Dios y el fútbol",
+  "en": "Anything that talks about God and soccer"
+ }
+]
