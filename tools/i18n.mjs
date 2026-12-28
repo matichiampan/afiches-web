@@ -1,7 +1,7 @@
 // Idiomas del sitio.
 // - MAIN: los cuatro idiomas principales (es, en, pt, fr). Sus textos viven en la plantilla y en tools/content/*.mjs
 //   (<span class="es|en|pt|fr">, t('es','en','pt','fr'), bloques es/en/pt/fr).
-// - EXTRA: los otros 92 idiomas (tabla TABLE más abajo), los mismos que tienen video del entrevistador de IA.
+// - EXTRA: los otros 107 idiomas (tabla TABLE más abajo), los mismos que tienen video del entrevistador de IA.
 //   No tienen texto propio en la plantilla: cada uno tiene un diccionario tools/content/i18n/<idioma>.json
 //   con la forma { "texto en inglés": "traducción" }. El build toma el texto en inglés de cada lugar y lo traduce
 //   con ese diccionario (spans de la plantilla, textos de los scripts, servicios, informes, preguntas, interfaz).
@@ -16,27 +16,27 @@ import { fileURLToPath } from 'node:url';
 const TABLE = [
   ['es', 'Español', 'Spanish', 'es_AR'], ['en', 'English', 'English', 'en_US'], ['pt', 'Português', 'Portuguese', 'pt_BR'], ['fr', 'Français', 'French', 'fr_FR'],
   ['af', 'Afrikaans', 'Afrikaans', 'af_ZA'], ['sq', 'Shqip', 'Albanian', 'sq_AL'], ['am', 'አማርኛ', 'Amharic', 'am_ET'], ['ar', 'العربية', 'Arabic', 'ar_AR', 1],
-  ['hy', 'Հայերեն', 'Armenian', 'hy_AM'], ['as', 'অসমীয়া', 'Assamese', 'as_IN'], ['az', 'Azərbaycanca', 'Azerbaijani', 'az_AZ'], ['be', 'Беларуская', 'Belarusian', 'be_BY'],
+  ['hy', 'Հայերեն', 'Armenian', 'hy_AM'], ['as', 'অসমীয়া', 'Assamese', 'as_IN'], ['ay', 'Aymar aru', 'Aymara', 'ay_BO'], ['az', 'Azərbaycanca', 'Azerbaijani', 'az_AZ'], ['eu', 'Euskara', 'Basque', 'eu_ES'], ['be', 'Беларуская', 'Belarusian', 'be_BY'],
   ['bn', 'বাংলা', 'Bengali', 'bn_BD'], ['bho', 'भोजपुरी', 'Bhojpuri', 'bho_IN'], ['bs', 'Bosanski', 'Bosnian', 'bs_BA'], ['bg', 'Български', 'Bulgarian', 'bg_BG'], ['my', 'မြန်မာ', 'Burmese', 'my_MM'],
-  ['zh-hk', '廣東話（香港）', 'Cantonese (Hong Kong)', 'zh_HK'], ['ca', 'Català', 'Catalan', 'ca_ES'], ['ceb', 'Cebuano', 'Cebuano', 'ceb_PH'], ['zh', '简体中文', 'Chinese (Simplified)', 'zh_CN'], ['zh-tw', '繁體中文', 'Chinese (Traditional)', 'zh_TW'],
+  ['zh-hk', '廣東話（香港）', 'Cantonese (Hong Kong)', 'zh_HK'], ['ca', 'Català', 'Catalan', 'ca_ES'], ['ceb', 'Cebuano', 'Cebuano', 'ceb_PH'], ['ny', 'Chichewa', 'Chichewa', 'ny_MW'], ['zh', '简体中文', 'Chinese (Simplified)', 'zh_CN'], ['zh-tw', '繁體中文', 'Chinese (Traditional)', 'zh_TW'],
   ['hr', 'Hrvatski', 'Croatian', 'hr_HR'], ['cs', 'Čeština', 'Czech', 'cs_CZ'], ['da', 'Dansk', 'Danish', 'da_DK'], ['nl', 'Nederlands', 'Dutch', 'nl_NL'],
   ['et', 'Eesti', 'Estonian', 'et_EE'], ['fil', 'Filipino', 'Filipino', 'tl_PH'], ['fi', 'Suomi', 'Finnish', 'fi_FI'], ['gl', 'Galego', 'Galician', 'gl_ES'],
-  ['ka', 'ქართული', 'Georgian', 'ka_GE'], ['de', 'Deutsch', 'German', 'de_DE'], ['el', 'Ελληνικά', 'Greek', 'el_GR'], ['gu', 'ગુજરાતી', 'Gujarati', 'gu_IN'],
+  ['ka', 'ქართული', 'Georgian', 'ka_GE'], ['de', 'Deutsch', 'German', 'de_DE'], ['el', 'Ελληνικά', 'Greek', 'el_GR'], ['gn', 'Avañeʼẽ', 'Guarani', 'gn_PY'], ['gu', 'ગુજરાતી', 'Gujarati', 'gu_IN'],
   ['ht', 'Kreyòl ayisyen', 'Haitian Creole', 'ht_HT'], ['ha', 'Hausa', 'Hausa', 'ha_NG'], ['he', 'עברית', 'Hebrew', 'he_IL', 1], ['hi', 'हिन्दी', 'Hindi', 'hi_IN'], ['hu', 'Magyar', 'Hungarian', 'hu_HU'],
-  ['ig', 'Igbo', 'Igbo', 'ig_NG'], ['id', 'Bahasa Indonesia', 'Indonesian', 'id_ID'], ['it', 'Italiano', 'Italian', 'it_IT'], ['ja', '日本語', 'Japanese', 'ja_JP'],
+  ['is', 'Íslenska', 'Icelandic', 'is_IS'], ['ig', 'Igbo', 'Igbo', 'ig_NG'], ['id', 'Bahasa Indonesia', 'Indonesian', 'id_ID'], ['ga', 'Gaeilge', 'Irish', 'ga_IE'], ['it', 'Italiano', 'Italian', 'it_IT'], ['ja', '日本語', 'Japanese', 'ja_JP'],
   ['jv', 'Basa Jawa', 'Javanese', 'jv_ID'], ['kn', 'ಕನ್ನಡ', 'Kannada', 'kn_IN'], ['kk', 'Қазақ тілі', 'Kazakh', 'kk_KZ'], ['km', 'ខ្មែរ', 'Khmer', 'km_KH'],
   ['rw', 'Kinyarwanda', 'Kinyarwanda', 'rw_RW'], ['ko', '한국어', 'Korean', 'ko_KR'], ['ku', 'Kurdî', 'Kurdish (Kurmanji)', 'ku_TR'], ['ckb', 'کوردیی ناوەندی', 'Kurdish (Sorani)', 'ckb_IQ', 1], ['ky', 'Кыргызча', 'Kyrgyz', 'ky_KG'],
-  ['lo', 'ລາວ', 'Lao', 'lo_LA'], ['lv', 'Latviešu', 'Latvian', 'lv_LV'], ['lt', 'Lietuvių', 'Lithuanian', 'lt_LT'], ['mk', 'Македонски', 'Macedonian', 'mk_MK'],
+  ['lo', 'ລາວ', 'Lao', 'lo_LA'], ['lv', 'Latviešu', 'Latvian', 'lv_LV'], ['ln', 'Lingála', 'Lingala', 'ln_CD'], ['lt', 'Lietuvių', 'Lithuanian', 'lt_LT'], ['lb', 'Lëtzebuergesch', 'Luxembourgish', 'lb_LU'], ['mk', 'Македонски', 'Macedonian', 'mk_MK'],
   ['mai', 'मैथिली', 'Maithili', 'mai_IN'], ['mg', 'Malagasy', 'Malagasy', 'mg_MG'], ['ms', 'Bahasa Melayu', 'Malay', 'ms_MY'], ['ml', 'മലയാളം', 'Malayalam', 'ml_IN'],
-  ['mr', 'मराठी', 'Marathi', 'mr_IN'], ['mn', 'Монгол', 'Mongolian', 'mn_MN'], ['ne', 'नेपाली', 'Nepali', 'ne_NP'], ['pcm', 'Naijá', 'Nigerian Pidgin', 'pcm_NG'],
+  ['mt', 'Malti', 'Maltese', 'mt_MT'], ['mi', 'Māori', 'Maori', 'mi_NZ'], ['mr', 'मराठी', 'Marathi', 'mr_IN'], ['mn', 'Монгол', 'Mongolian', 'mn_MN'], ['ne', 'नेपाली', 'Nepali', 'ne_NP'], ['pcm', 'Naijá', 'Nigerian Pidgin', 'pcm_NG'],
   ['nb', 'Norsk', 'Norwegian', 'nb_NO'], ['or', 'ଓଡ଼ିଆ', 'Odia', 'or_IN'], ['om', 'Afaan Oromoo', 'Oromo', 'om_ET'], ['ps', 'پښتو', 'Pashto', 'ps_AF', 1],
-  ['fa', 'فارسی', 'Persian', 'fa_IR', 1], ['pl', 'Polski', 'Polish', 'pl_PL'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi', 'pa_IN'], ['ro', 'Română', 'Romanian', 'ro_RO'],
+  ['fa', 'فارسی', 'Persian', 'fa_IR', 1], ['pl', 'Polski', 'Polish', 'pl_PL'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi', 'pa_IN'], ['qu', 'Runa Simi', 'Quechua', 'qu_PE'], ['ro', 'Română', 'Romanian', 'ro_RO'],
   ['ru', 'Русский', 'Russian', 'ru_RU'], ['sr', 'Српски', 'Serbian', 'sr_RS'], ['sn', 'chiShona', 'Shona', 'sn_ZW'], ['sd', 'سنڌي', 'Sindhi', 'sd_PK', 1],
   ['si', 'සිංහල', 'Sinhala', 'si_LK'], ['sk', 'Slovenčina', 'Slovak', 'sk_SK'], ['sl', 'Slovenščina', 'Slovenian', 'sl_SI'], ['so', 'Soomaali', 'Somali', 'so_SO'],
   ['st', 'Sesotho', 'Sotho', 'st_ZA'], ['su', 'Basa Sunda', 'Sundanese', 'su_ID'], ['sw', 'Kiswahili', 'Swahili', 'sw_KE'], ['sv', 'Svenska', 'Swedish', 'sv_SE'],
-  ['tg', 'Тоҷикӣ', 'Tajik', 'tg_TJ'], ['ta', 'தமிழ்', 'Tamil', 'ta_IN'], ['te', 'తెలుగు', 'Telugu', 'te_IN'], ['th', 'ไทย', 'Thai', 'th_TH'], ['tr', 'Türkçe', 'Turkish', 'tr_TR'],
-  ['uk', 'Українська', 'Ukrainian', 'uk_UA'], ['ur', 'اردو', 'Urdu', 'ur_PK', 1], ['uz', 'Oʻzbekcha', 'Uzbek', 'uz_UZ'], ['vi', 'Tiếng Việt', 'Vietnamese', 'vi_VN'],
-  ['xh', 'isiXhosa', 'Xhosa', 'xh_ZA'], ['yo', 'Yorùbá', 'Yoruba', 'yo_NG'], ['zu', 'isiZulu', 'Zulu', 'zu_ZA'],
+  ['tg', 'Тоҷикӣ', 'Tajik', 'tg_TJ'], ['ta', 'தமிழ்', 'Tamil', 'ta_IN'], ['te', 'తెలుగు', 'Telugu', 'te_IN'], ['th', 'ไทย', 'Thai', 'th_TH'], ['ti', 'ትግርኛ', 'Tigrinya', 'ti_ER'], ['tr', 'Türkçe', 'Turkish', 'tr_TR'],
+  ['tk', 'Türkmençe', 'Turkmen', 'tk_TM'], ['uk', 'Українська', 'Ukrainian', 'uk_UA'], ['ur', 'اردو', 'Urdu', 'ur_PK', 1], ['uz', 'Oʻzbekcha', 'Uzbek', 'uz_UZ'], ['vi', 'Tiếng Việt', 'Vietnamese', 'vi_VN'],
+  ['cy', 'Cymraeg', 'Welsh', 'cy_GB'], ['wo', 'Wolof', 'Wolof', 'wo_SN'], ['xh', 'isiXhosa', 'Xhosa', 'xh_ZA'], ['yo', 'Yorùbá', 'Yoruba', 'yo_NG'], ['zu', 'isiZulu', 'Zulu', 'zu_ZA'],
 ];
 export const MAIN = ['es', 'en', 'pt', 'fr'];
 export const LANGS = TABLE.map(r => r[0]);

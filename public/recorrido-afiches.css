@@ -954,7 +954,7 @@ html[lang=zh] body{font-family:Poppins,"Poppins Fallback","PingFang SC","Microso
 .lang-menu summary::after,.lang-menu[open] summary::after{position:static;display:block;padding:0;border-radius:0;background:none}
 @media(max-width:640px){.lang-more summary{padding:0 9px 0 8px}.lang-more summary .lang-other-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
-/* Selector con 96 idiomas: panel con buscador y grilla (escritorio) y lista con buscador en el menú del celular */
+/* Selector con 111 idiomas: panel con buscador y grilla (escritorio) y lista con buscador en el menú del celular */
 .lang-more .lmo-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:70;width:min(560px,calc(100vw - 40px));padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--deep)}
 .lang-more .lmo-panel .lmo-list{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-height:min(420px,62vh);overflow:auto;min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overscroll-behavior:contain}
 .lang-more .lmo-panel .lmo-list a{padding:9px 11px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -979,4 +979,4 @@ html[lang=th] body,html[lang=lo] body,html[lang=km] body,html[lang=my] body{line
 /* Idiomas con textos largos (tamil, malayalam, etc.): en celular el botón de contacto pasa a dos líneas en vez de salirse,
    y las palabras muy largas de los títulos pueden cortarse para no ensanchar la página */
 @media(max-width:460px){.site-header .nav-right{min-width:0}.site-header .nav-right .pill-button{white-space:normal;max-width:clamp(92px,34vw,150px);line-height:1.2;text-align:center;padding-top:7px;padding-bottom:7px;gap:6px}}
-html:is([lang=ml],[lang=ta],[lang=te],[lang=kn],[lang=si],[lang=mr],[lang=gu],[lang=or],[lang=pa],[lang=bn],[lang=as],[lang=ka],[lang=hy],[lang=am]) :is(h1,h2,h3,.lead,strong,b,.pill-button){overflow-wrap:anywhere}
+html:is([lang=ml],[lang=ta],[lang=te],[lang=kn],[lang=si],[lang=mr],[lang=gu],[lang=or],[lang=pa],[lang=bn],[lang=as],[lang=ka],[lang=hy],[lang=am],[lang=ti]) :is(h1,h2,h3,.lead,strong,b,.pill-button){overflow-wrap:anywhere}

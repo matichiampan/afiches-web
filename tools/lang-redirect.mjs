@@ -1,10 +1,10 @@
 // Idioma automático del sitio (lo usan build-landing.mjs y build-pages.mjs).
 // Cada página publicada tiene su versión en cada idioma, cada una en su propia dirección
-// (/ , /en/ , /pt/ , /fr/ y /<código>/ para los otros 92 idiomas), con hreflang para Google.
+// (/ , /en/ , /pt/ , /fr/ y /<código>/ para los otros 107 idiomas), con hreflang para Google.
 // Este script va en el <head> y:
 //   1. Si la persona ya eligió idioma con el selector de arriba, se respeta esa elección.
 //   2. Si no, se usa el idioma principal del navegador si el sitio lo tiene (español, inglés, portugués, francés,
-//      o cualquiera de los otros 92 de tools/i18n.mjs); cualquier otro idioma → versión en inglés.
+//      o cualquiera de los otros 107 de tools/i18n.mjs); cualquier otro idioma → versión en inglés.
 //   3. Si la página abierta no es la del idioma que corresponde, pasa a la versión equivalente
 //      (misma ruta, conserva ?consulta y #ancla) con location.replace, así el botón "atrás" no rebota.
 //   4. Arma el selector según el navegador: el botón "Otros idiomas" se escribe en el idioma del navegador (si el sitio
