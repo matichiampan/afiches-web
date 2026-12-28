@@ -1,10 +1,10 @@
 // Idioma automático del sitio (lo usan build-landing.mjs y build-pages.mjs).
 // Cada página publicada tiene su versión en cada idioma, cada una en su propia dirección
-// (/ , /en/ , /pt/ , /fr/ y /<código>/ para los otros 87 idiomas), con hreflang para Google.
+// (/ , /en/ , /pt/ , /fr/ y /<código>/ para los otros 92 idiomas), con hreflang para Google.
 // Este script va en el <head> y:
 //   1. Si la persona ya eligió idioma con el selector de arriba, se respeta esa elección.
 //   2. Si no, se usa el idioma principal del navegador si el sitio lo tiene (español, inglés, portugués, francés,
-//      o cualquiera de los otros 87 de tools/i18n.mjs); cualquier otro idioma → versión en inglés.
+//      o cualquiera de los otros 92 de tools/i18n.mjs); cualquier otro idioma → versión en inglés.
 //   3. Si la página abierta no es la del idioma que corresponde, pasa a la versión equivalente
 //      (misma ruta, conserva ?consulta y #ancla) con location.replace, así el botón "atrás" no rebota.
 //   4. Arma el selector según el navegador: el botón "Otros idiomas" se escribe en el idioma del navegador (si el sitio
@@ -16,16 +16,16 @@ import { MAIN, EXTRA, LANGS, NAME, NAME_EN, OTHER, GROUP, HL, ui, isExtra } from
 
 export { LANGS };
 export const BOT = '/bot|crawl|spider|slurp|facebookexternalhit|embedly|lighthouse|pagespeed|inspectiontool|yandex|baidu|duckduck/i';
-// texto de cada globito (zh-tw → 繁中)
-export const BUBBLE = l => (l === 'zh-tw' ? '繁中' : l.toUpperCase());
+// texto de cada globito (zh-tw → 繁中, zh-hk → 粵語)
+export const BUBBLE = l => (l === 'zh-tw' ? '繁中' : l === 'zh-hk' ? '粵語' : l.toUpperCase());
 
 // urls: { es, en, pt, fr, de, … } con la dirección de ESTA misma página en cada idioma (rutas desde la raíz)
 export function langScript(lang, urls) {
   const O = Object.fromEntries(LANGS.map(l => [l, OTHER[l]]));
   return `<script>(()=>{var L=${JSON.stringify(lang)},U=${JSON.stringify(urls)},K=${JSON.stringify(LANGS)},X=${JSON.stringify(EXTRA)},O=${JSON.stringify(O)};` +
-    // idioma del navegador → código del sitio (zh-TW/HK/Hant → zh-tw; no/nn → nb; tl → fil; iw → he; in → id; jw → jv)
+    // idioma del navegador → código del sitio (zh-HK/MO y yue → zh-hk; zh-TW/Hant → zh-tw; no/nn → nb; tl → fil; iw → he; in → id; jw → jv)
     `var n=(navigator.languages&&navigator.languages[0])||navigator.language||"",c=n.toLowerCase().replace("_","-"),B=c.split("-")[0];` +
-    `if(B==="zh"&&/-(tw|hk|mo|hant)/.test(c))B="zh-tw";B=({no:"nb",nn:"nb",tl:"fil",iw:"he","in":"id",jw:"jv"})[B]||B;if(K.indexOf(B)<0)B=null;` +
+    `if(B==="zh"&&/-(hk|mo)/.test(c)||B==="yue")B="zh-hk";else if(B==="zh"&&/-(tw|hant)/.test(c))B="zh-tw";B=({no:"nb",nn:"nb",tl:"fil",iw:"he","in":"id",jw:"jv"})[B]||B;if(K.indexOf(B)<0)B=null;` +
     `document.addEventListener("click",function(e){var t=e.target,a=t&&t.closest&&t.closest(".lang-toggle a,.lang-menu a,.lang-more a");if(a){var v=a.getAttribute("data-l");if(K.indexOf(v)>=0)try{localStorage.setItem("afiches-lang",v)}catch(x){}}var m=document.querySelectorAll?document.querySelectorAll(".lang-menu[open],.lang-more[open]"):[];for(var i=0;i<m.length;i++)if(!m[i].contains(t))m[i].removeAttribute("open")});` +
     // buscador del selector: filtra por nombre propio, nombre en inglés o código
     `var nz=function(s){return(s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")};` +
