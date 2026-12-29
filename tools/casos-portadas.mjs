@@ -11,7 +11,6 @@ export const PORTADAS = {
   'venezuela-encuesta-exclusiva-def': { id: '8Pm2WioMBBQ', pos: '50% 70%' },
   'tele-y-plataformas-iprofesional': { id: 'EOQhsfFBhRk' },
   'leon-xiv-encuesta-infobae': { id: 'LngfycTL3oQ' },
-  'osrja-entrevistas-con-ia-a-afiliados': { id: 'QxkvMblcaJ0' },
   'paraguay-despues-de-ueno-bank': { id: 'oDyNiheZ41U' },
 };
 // tarjeta: versión liviana (900 px) para las grillas

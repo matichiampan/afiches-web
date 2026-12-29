@@ -111,32 +111,6 @@ export const CASOS = [
     links: [],
   },
   {
-    slug: "osrja-entrevistas-con-ia-a-afiliados",
-    color: "#ddd6fe",
-    logos: ["logo-claim"],
-    marca: "OSRJA",
-    medio: null,
-    tipo: "Experiencia del cliente",
-    title: "Encuesta a los {afiliados} de OSRJA",
-    card: "Qué valoran y qué mejorarían los afiliados de OSRJA",
-    sections: [
-      ["Objetivo", [
-        "OSRJA es la Obra Social de Relojeros, Joyeros y Afines, con más de 50 años de trayectoria. Tiene centros propios en la Ciudad de Buenos Aires y el Gran Buenos Aires, y una red de más de 1.500 profesionales y centros de salud en todo el país.",
-        "La obra social quería conocer la experiencia de sus afiliados: qué valoran, qué cambiarían y qué prestadores les gustaría sumar.",
-      ]],
-      ["Cómo ayudó Afiches", [
-        "Desde Afiches colaboramos con OSRJA para escuchar a sus afiliados en profundidad. En un piloto, nuestro entrevistador con IA conversó con un grupo de ellos sobre su experiencia con la obra social y les hizo nuevas preguntas a partir de lo que cada uno contaba. Eso permitió conocer las situaciones concretas que hay detrás de cada opinión.",
-        "Con ese aprendizaje hicimos una encuesta más amplia, en la que los afiliados respondieron con sus palabras qué valoran, qué mejorarían y qué prestadores les gustaría sumar. OSRJA puede consultar esa información en un tablero, por zona y por plan.",
-      ]],
-      ["Resultado", [
-        "Con la voz de sus afiliados, OSRJA tiene información para planificar su red de prestadores y ajustar el servicio en cada zona. El trabajo continuó con nuevas encuestas a afiliados y a posibles afiliados.",
-      ]],
-    ],
-    ficha: [["Cliente", "OSRJA"], ["Método", "Piloto con entrevistas con IA y encuesta online a afiliados"], ["Fecha", "Abril de 2026"], ["Entrega", "Base, análisis y tablero"]],
-    report: null,
-    links: [],
-  },
-  {
     slug: "seguridad-en-cuatro-paises",
     color: "#bae6fd",
     logos: ["logo-def", "bandera-argentina.svg", "bandera-mexico.svg", "bandera-honduras.svg", "bandera-uruguay.svg"],
