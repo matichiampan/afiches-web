@@ -37,6 +37,11 @@ export const REPORTS = [
     title: 'Crisis en Venezuela',
     fileName: 'crisis-venezuela.pdf',
   },
+  {
+    slug: 'leon-xiv-noviembre-2026',
+    title: 'La visita de León XIV',
+    fileName: 'leon-xiv-noviembre-2026.pdf',
+  },
 ];
 
 export const COOKIE_NAME = 'afiches_report_access';

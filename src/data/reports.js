@@ -163,6 +163,25 @@ export const reports = [
       { label: 'Foco', value: 'Regional' },
     ],
   },
+  {
+    id: 8,
+    slug: 'leon-xiv-noviembre-2026',
+    title: 'La visita de León XIV',
+    subtitle: 'Religión, la Iglesia y la visita del Papa',
+    category: 'OPINION PUBLICA',
+    period: 'Noviembre 2026',
+    geography: 'Argentina',
+    sample: '846 casos',
+    fileUrl: '/docs/leon-xiv-noviembre-2026.pdf',
+    cardColor: '#7C3AED',
+    accentColor: '#F97316',
+    stackColors: ['#F97316', '#DDD6FE'],
+    number: '08',
+    summary: 'Encuesta nacional sobre religión, la Iglesia y la visita de León XIV, publicada en Infobae.',
+    highlights: ['Religión e Iglesia', 'Francisco y León XIV', 'Expectativas de la visita'],
+    dashboardReady: false,
+    teaserStats: [],
+  },
 ];
 
 // El catálogo completo conserva los accesos directos a informes y dashboards.
