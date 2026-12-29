@@ -10,7 +10,7 @@ import { toLang, LANGS } from './site-paths.mjs';
 import { SERVICES as SERVICE_PAGES } from './content/services.mjs';
 import { langScript, langSwitch } from './lang-redirect.mjs';
 import { analyticsScript } from './analytics.mjs';
-import { casosHome } from './casos-cards.mjs';
+import { casosHome, T as casoText, casoMenu } from './casos-cards.mjs';
 import { EXTRA, MAIN, isExtra, tr, deepTr, NAME, LOCALE, HL, textDir, scriptStrings, clientDict, checkMissing } from './i18n.mjs';
 
 const SITE = 'https://afiches.net';
@@ -262,15 +262,15 @@ function build(lang) {
       .replace(/(<iframe class="md-frame"[^>]*?) title="[^"]*" lang="es"/, (_, a) => `${a} title="Dashboard: ${esc(titulo)}" lang="${HL(lang)}"`);
   }
   h = h.replace(/<div class="report-grid" id="report-grid">[\s\S]*?<\/div>/, `<div class="report-grid" id="report-grid">${studyCards(lang)}</div>`);
-  // en español, "Casos de éxito" ocupa el lugar de "Algunos de nuestros estudios"
-  if (lang === 'es') {
+  // "Casos de éxito" ocupa el lugar de "Algunos de nuestros estudios"
+  {
     const before = h;
-    h = h.replace(/<section class="section" id="estudios">[\s\S]*?<\/section>/, () => casosHome());
+    h = h.replace(/<section class="section" id="estudios">[\s\S]*?<\/section>/, () => casosHome(lang));
     if (h === before) throw new Error('No encontré la sección de estudios en la plantilla');
-    h = h.replace(/window\.t\('Último estudio'[^)]*\)/, "'Casos de éxito'").replace("href:'#estudios'", "href:'#casos'");
+    h = h.replace(/window\.t\('Último estudio'[^)]*\)/, JSON.stringify(casoText(lang, 'Casos de éxito'))).replace("href:'#estudios'", "href:'#casos'");
     // circulito del menú
     const nav = h;
-    h = h.replace(/<a href="#estudios" style="--dot:#ddd6fe">[\s\S]*?<\/a>/, () => '<a href="#casos" style="--dot:#22d46a"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7-6.2-3.5-6.2 3.5 1.3-7L2 9.4l7-.9z"/></svg><span>Casos</span></a>');
+    h = h.replace(/<a href="#estudios" style="--dot:#ddd6fe">[\s\S]*?<\/a>/, () => '<a href="#casos" style="--dot:#22d46a"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7-6.2-3.5-6.2 3.5 1.3-7L2 9.4l7-.9z"/></svg><span>' + casoMenu(lang) + '</span></a>');
     if (h === nav) throw new Error('No encontré "Estudios" en el menú de la plantilla');
   }
   if (lang !== 'es') {

@@ -11,7 +11,7 @@ import { listedReports } from '../src/data/reports.js';
 import { ARTICLES } from './content/articles.mjs';
 import { SITE, LANGS, home, servicesIndex, reportsIndex, serviceUrl, reportUrl, faqUrl, urlsOf, toLang } from './site-paths.mjs';
 import { FAQ } from './content/faq.mjs';
-import { CASOS, casosIndex, casoUrl, hl, casoBrand, casoCover, casoDesc, casoP, casoCard, casosBlock, plainTitle } from './casos-cards.mjs';
+import { CASOS, T, casosFor, casosIndex, casoUrl, hl, casoBrand, casoCover, casoDesc, casoP, casoCard, casosBlock, plainTitle } from './casos-cards.mjs';
 import { UI_PT } from './content/ui-pt.mjs';
 import { UI_FR } from './content/ui-fr.mjs';
 import { langScript, langSwitch } from './lang-redirect.mjs';
@@ -54,7 +54,7 @@ for (const lang of LANGS) {
 // Índice de circulitos: el mismo de la home (recorrido-afiches.js), con enlaces a /#sección
 const railSrc = await fs.readFile(path.join(pub, 'recorrido-afiches.js'), 'utf8');
 const DEST = JSON.parse(railSrc.match(/const destinations=(\[.*?\]\]);/)[1].replace(/'/g, '"'));
-const rail = (lang, current) => `<nav class="journey top" aria-label="${L(lang, 'Seguí explorando Afiches', 'Keep exploring Afiches')}">${DEST.filter(([id]) => id !== (lang === 'es' ? 'estudios' : 'casos')).map(([id, label, color, d]) => `<a href="${home(lang)}${id === 'inicio' ? '' : '#' + id}" style="--dot:${color}" aria-label="${esc(lab(label, lang))}"${id === current ? ' aria-current="location"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="${d}"/></svg><span>${esc(lab(label, lang))}</span></a>`).join('')}</nav>`;
+const rail = (lang, current) => `<nav class="journey top" aria-label="${L(lang, 'Seguí explorando Afiches', 'Keep exploring Afiches')}">${DEST.filter(([id]) => id !== 'estudios').map(([id, label, color, d]) => `<a href="${home(lang)}${id === 'inicio' ? '' : '#' + id}" style="--dot:${color}" aria-label="${esc(lab(label, lang))}"${id === current ? ' aria-current="location"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="${d}"/></svg><span>${esc(lab(label, lang))}</span></a>`).join('')}</nav>`;
 
 const ICON = {
   online: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
@@ -85,11 +85,9 @@ const ORG_NODE = {
   knowsLanguage: LANGS,
 };
 // alts: la dirección de esta misma página en cada idioma { es, en, pt } (selector de idioma, hreflang y redirección automática)
-function page({ lang, url, alts = { es: '/', en: '/en/', pt: '/pt/' }, title, description, body, ld = [], robots = 'index,follow,max-image-preview:large', ogImage, banner = '', current = '', soloEs = false }) {
+function page({ lang, url, alts = { es: '/', en: '/en/', pt: '/pt/' }, title, description, body, ld = [], robots = 'index,follow,max-image-preview:large', ogImage, banner = '', current = '' }) {
   const s = shell[lang];
   const header = s.header.replace(/<!--lang-->[\s\S]*?<!--\/lang-->/, () => langSwitch(lang, alts)).replace('</header>', rail(lang, current) + '</header>');
-  // soloEs: página que existe solo en español. El selector lleva a la portada de cada idioma y no hay redirección automática
-  const hreflangs = soloEs ? ['es'] : LANGS, redirect = soloEs ? { es: url } : alts;
   const og = ogImage || `${SITE}/og-afiches-${isExtra(lang) ? 'en' : lang}.png`;
   const graph = { '@context': 'https://schema.org', '@graph': [ORG_NODE, ...ld] };
   return `<!doctype html>
@@ -98,13 +96,13 @@ function page({ lang, url, alts = { es: '/', en: '/en/', pt: '/pt/' }, title, de
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${url}">
-${robots.startsWith('index') ? hreflangs.map(l => `<link rel="alternate" hreflang="${HL(l)}" href="${SITE}${alts[l]}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${soloEs ? url : alts.en}">` : ''}
+${robots.startsWith('index') ? LANGS.map(l => `<link rel="alternate" hreflang="${HL(l)}" href="${SITE}${alts[l]}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${alts.en}">` : ''}
 <meta name="theme-color" content="#f97316"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Afiches"><meta property="og:url" content="${SITE}${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${og}">
 <meta property="og:locale" content="${LOCALE[lang]}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@AfichesAC">
 ${s.themeInit}
-${robots.startsWith('index') ? langScript(lang, redirect) + '\n' : ''}${s.fonts}
+${robots.startsWith('index') ? langScript(lang, alts) + '\n' : ''}${s.fonts}
 ${s.style}<link rel="stylesheet" href="/recorrido-afiches.css"><link rel="stylesheet" href="/paginas.css">
 ${ld.length ? `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>` : ''}
 ${robots.startsWith('index') ? analyticsScript() + '\n' : ''}</head><body class="subpage">
@@ -201,30 +199,31 @@ ${ending(lang, L(lang, '¿Tenés otra pregunta? Escribinos.', 'Have another ques
   await write(url.slice(1) + 'index.html', page({ lang, url, alts,title: L(lang, 'Preguntas frecuentes | Afiches', 'Frequently asked questions | Afiches'), description: L(lang, 'Cómo reclutamos, qué hace la IA, qué entregamos, plazos, costos y confidencialidad en los estudios de Afiches.', 'How we recruit, what the AI does, deliverables, timelines, costs and confidentiality in Afiches studies.'), body, ld }));
 }
 
-// ---------- casos de éxito (solo en español; textos en content/casos.mjs) ----------
-{
-  const lang = 'es', altsEs = u => ({ ...urlsOf(home), es: u });
-  for (const c of CASOS) {
-    const url = casoUrl(c.slug), title = plainTitle(c.title);
-    const items = [['Inicio', '/'], ['Casos de éxito', casosIndex], [c.medio ? title : c.marca, url]];
-    const download = c.report ? `<a class="pill-button cs-download" href="/?estudio=${c.report}">Descargar el informe ↓</a>` : '';
-    const links = c.links.length ? `<div class="cs-links">${c.links.map(([t, u]) => `<a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)} ${/^http/.test(u) ? '↗' : '→'}</a>`).join('')}</div>` : '';
+// ---------- casos de éxito (textos en content/casos.mjs, traducciones en content/casos-i18n/) ----------
+for (const lang of LANGS) {
+  const casos = casosFor(lang), index = casosIndex(lang), name = T(lang, 'Casos de éxito');
+  const inicio = L(lang, 'Inicio', 'Home');
+  for (const c of casos) {
+    const url = casoUrl(c.slug, lang), title = plainTitle(c.title);
+    const items = [[inicio, home(lang)], [name, index], [c.medio ? title : c.marca, url]];
+    const download = c.report ? `<a class="pill-button cs-download" href="${home(lang)}?estudio=${c.report}">${esc(T(lang, 'Descargar el informe ↓'))}</a>` : '';
+    const links = c.links.length ? `<div class="cs-links">${c.links.map(([x, u]) => `<a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(x)} ${/^http/.test(u) ? '↗' : '→'}</a>`).join('')}</div>` : '';
     const body = `<article class="pg pg-caso" style="--c:${c.color}"><div class="wrap">${crumbs(lang, items)}
-<header class="cs-hero"><div class="cs-hero-text">${casoBrand(c, true)}<h1>${hl(c.title)}</h1>${download ? `<div class="cs-hero-actions">${download}</div>` : ''}</div>${casoCover(c, true)}</header>
+<header class="cs-hero"><div class="cs-hero-text">${casoBrand(c, true, lang)}<h1>${hl(c.title)}</h1>${download ? `<div class="cs-hero-actions">${download}</div>` : ''}</div>${casoCover(c, true)}</header>
 <div class="cs-layout"><div class="cs-prose">${c.sections.map(([h, ps]) => `<h2>${esc(h)}</h2>${ps.map(casoP).join('')}`).join('')}</div>
 <aside class="cs-side"><dl class="cs-ficha">${c.ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${download}${links}</aside></div>
-${ending(lang, 'Contanos qué necesitás saber y armamos un estudio así para vos.', title, ['ia', 'cuali', 'cx'], { sub: 'Servicios que usamos en estos casos' })}
-<section class="cs-more"><p class="pg-end-sub">Otros casos</p><ol class="cs-grid">${CASOS.filter(x => x.slug !== c.slug).slice(0, 3).map(casoCard).join('')}</ol></section></div></article>`;
-    const ld = [{ '@type': 'Article', headline: title, description: casoDesc(c), image: `${SITE}/casos/${c.slug}.jpg`, url: SITE + url, inLanguage: lang, author: ORG, publisher: ORG }, crumbsLd(items)];
-    await write(url.slice(1) + 'index.html', page({ lang, url, alts: altsEs(url), soloEs: true, title: title + ' | Casos de éxito | Afiches', description: casoDesc(c), body, ld, ogImage: `${SITE}/casos/og/${c.slug}.jpg`, current: 'casos' }));
+${ending(lang, T(lang, 'Contanos qué necesitás saber y armamos un estudio así para vos.'), title, ['ia', 'cuali', 'cx'], { sub: T(lang, 'Servicios que usamos en estos casos') })}
+<section class="cs-more"><p class="pg-end-sub">${esc(T(lang, 'Otros casos'))}</p><ol class="cs-grid">${casos.filter(x => x.slug !== c.slug).slice(0, 3).map(x => casoCard(x, lang)).join('')}</ol></section></div></article>`;
+    const ld = [{ '@type': 'Article', headline: title, description: casoDesc(c), image: `${SITE}/casos/${c.slug}.jpg`, url: SITE + url, inLanguage: HL(lang), author: ORG, publisher: ORG }, crumbsLd(items)];
+    await write(url.slice(1) + 'index.html', page({ lang, url, alts: urlsOf(l => casoUrl(c.slug, l)), title: `${title} | ${name} | Afiches`, description: casoDesc(c), body, ld, ogImage: `${SITE}/casos/og/${c.slug}.jpg`, current: 'casos' }));
   }
-  const items = [['Inicio', '/'], ['Casos de éxito', casosIndex]];
-  const lead = 'Estudios que hicimos para clientes y encuestas nuestras que publicaron medios de Argentina y América Latina.';
-  const body = `<article class="pg pg-casos"><div class="wrap">${crumbs(lang, items)}<header class="pg-hero pg-hero-plain"><div class="pg-hero-text"><h1>Casos <span class="cs-hl">de éxito</span></h1><p class="pg-lead">${esc(lead)}</p></div></header>
-${casosBlock()}
-${ending(lang, 'Contanos qué necesitás saber y armamos el estudio.', 'Casos de éxito', null)}</div></article>`;
-  const ld = [{ '@type': 'CollectionPage', '@id': SITE + casosIndex, url: SITE + casosIndex, name: 'Casos de éxito | Afiches', inLanguage: lang, about: ORG }, crumbsLd(items)];
-  await write(casosIndex.slice(1) + 'index.html', page({ lang, url: casosIndex, alts: altsEs(casosIndex), soloEs: true, title: 'Casos de éxito | Afiches', description: lead, body, ld, current: 'casos' }));
+  const items = [[inicio, home(lang)], [name, index]];
+  const lead = T(lang, 'Estudios que hicimos para clientes y encuestas nuestras que publicaron medios de Argentina y América Latina.');
+  const body = `<article class="pg pg-casos"><div class="wrap">${crumbs(lang, items)}<header class="pg-hero pg-hero-plain"><div class="pg-hero-text"><h1>${esc(T(lang, 'Casos'))} <span class="cs-hl">${esc(T(lang, 'de éxito'))}</span></h1><p class="pg-lead">${esc(lead)}</p></div></header>
+${casosBlock(lang)}
+${ending(lang, T(lang, 'Contanos qué necesitás saber y armamos el estudio.'), name, null)}</div></article>`;
+  const ld = [{ '@type': 'CollectionPage', '@id': SITE + index, url: SITE + index, name: `${name} | Afiches`, inLanguage: HL(lang), about: ORG }, crumbsLd(items)];
+  await write(index.slice(1) + 'index.html', page({ lang, url: index, alts: urlsOf(casosIndex), title: `${name} | Afiches`, description: lead, body, ld, current: 'casos' }));
 }
 
 // ---------- artículos en borrador (fuera del sitio publicado) ----------
@@ -244,16 +243,15 @@ await write('recursos/index.html', page({ lang: 'es', url: '/recursos/', title: 
 checkMissing('build-pages');
 if (missingPt.size) throw new Error('Faltan traducciones en tools/content/ui-pt.mjs y ui-fr.mjs (clave = texto en español):\n' + [...missingPt].map(s => ' - ' + s).join('\n'));
 // cada página con su dirección en los tres idiomas { es, en, pt }
-const pairs = [urlsOf(home), urlsOf(servicesIndex), ...SERVICES.map(s => urlsOf(l => serviceUrl(s.key, l))), urlsOf(reportsIndex), urlsOf(faqUrl), ...listedStudies.map(s => urlsOf(l => reportUrl(s.slug, l)))];
+const pairs = [urlsOf(home), urlsOf(servicesIndex), ...SERVICES.map(s => urlsOf(l => serviceUrl(s.key, l))), urlsOf(reportsIndex), urlsOf(faqUrl), ...listedStudies.map(s => urlsOf(l => reportUrl(s.slug, l))), urlsOf(casosIndex), ...CASOS.map(c => urlsOf(l => casoUrl(c.slug, l)))];
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pairs.flatMap(u => LANGS.map(l => `  <url><loc>${SITE}${u[l]}</loc><lastmod>${TODAY}</lastmod></url>`)).join('\n')}
-${[casosIndex, ...CASOS.map(c => casoUrl(c.slug))].map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}
 </urlset>
 `;
 await fs.writeFile(path.join(out, 'sitemap.xml'), sm);
 let llms = await fs.readFile(path.join(out, 'llms.txt'), 'utf8');
 llms = llms.replace(/\n## Páginas[\s\S]*?(?=\n## Contacto)/, '');
-llms = llms.replace('\n## Contacto', `\n## Páginas\n### Servicios\n${SERVICES.map(s => `- [${s.es.name}](${SITE}${serviceUrl(s.key, 'es')}): ${s.es.description}`).join('\n')}\n\n### Informes\n${listedStudies.map(s => `- [${s.es.title}](${SITE}${reportUrl(s.slug, 'es')}): ${s.es.stats.map(([n, d]) => n + ' ' + d).slice(0, 2).join(' ')}`).join('\n')}\n\n### Casos de éxito\n${CASOS.map(c => `- [${plainTitle(c.title)}](${SITE}${casoUrl(c.slug)}): ${casoDesc(c)}`).join('\n')}\n\n## Contacto`);
+llms = llms.replace('\n## Contacto', `\n## Páginas\n### Servicios\n${SERVICES.map(s => `- [${s.es.name}](${SITE}${serviceUrl(s.key, 'es')}): ${s.es.description}`).join('\n')}\n\n### Informes\n${listedStudies.map(s => `- [${s.es.title}](${SITE}${reportUrl(s.slug, 'es')}): ${s.es.stats.map(([n, d]) => n + ' ' + d).slice(0, 2).join(' ')}`).join('\n')}\n\n### Casos de éxito\n${CASOS.map(c => `- [${plainTitle(c.title)}](${SITE}${casoUrl(c.slug, 'es')}): ${casoDesc(c)}`).join('\n')}\n\n## Contacto`);
 await fs.writeFile(path.join(out, 'llms.txt'), llms);
-console.log(`Páginas: ${files.length} en public/sitio · borradores: ${ARTICLES.length} en public/sitio-borradores · sitemap con ${pairs.length * LANGS.length + CASOS.length + 1} URLs`);
+console.log(`Páginas: ${files.length} en public/sitio · borradores: ${ARTICLES.length} en public/sitio-borradores · sitemap con ${pairs.length * LANGS.length} URLs`);

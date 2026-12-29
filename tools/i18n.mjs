@@ -9,6 +9,7 @@
 //   tools/content/i18n/_faltan.json.
 import fs from 'node:fs';
 import path from 'node:path';
+import { casoText, casoMenu } from './content/casos-i18n.mjs';
 import { fileURLToPath } from 'node:url';
 
 // Tabla de idiomas: código (es también la carpeta de la URL), nombre en su idioma, nombre en inglés, locale de og:locale
@@ -60,6 +61,8 @@ function dict(l) {
   const f = path.join(i18nDir, `${l}.json`);
   try { DICT[l] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; }
   catch (e) { if (!process.env.I18N_ALLOW_MISSING && !process.env.CF_PAGES) throw new Error(`${f} no es un JSON válido: ${e.message}`); DICT[l] = {}; }
+  // el menú de casos y el título del informe que se abre desde un caso salen de las traducciones de los casos
+  try { DICT[l]['Success stories'] ||= casoMenu(l); DICT[l]['Leo XIV’s visit'] ||= casoText(l, 'La visita de León XIV'); } catch {}
   return DICT[l];
 }
 

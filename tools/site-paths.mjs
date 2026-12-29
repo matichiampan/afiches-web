@@ -9,10 +9,10 @@ export { LANGS };
 export const SITE = 'https://afiches.net';
 const ROOT = { es: '/', en: '/en/', pt: '/pt/', fr: '/fr/', ...Object.fromEntries(EXTRA.map(l => [l, `/${l}/`])) };
 const SECTION = {
-  es: { services: 'servicios/', reports: 'informes/', faq: 'preguntas-frecuentes/' },
-  en: { services: 'services/', reports: 'reports/', faq: 'faq/' },
-  pt: { services: 'servicos/', reports: 'relatorios/', faq: 'perguntas-frequentes/' },
-  fr: { services: 'services/', reports: 'rapports/', faq: 'questions-frequentes/' },
+  es: { services: 'servicios/', reports: 'informes/', faq: 'preguntas-frecuentes/', cases: 'casos-de-exito/' },
+  en: { services: 'services/', reports: 'reports/', faq: 'faq/', cases: 'case-studies/' },
+  pt: { services: 'servicos/', reports: 'relatorios/', faq: 'perguntas-frequentes/', cases: 'casos-de-sucesso/' },
+  fr: { services: 'services/', reports: 'rapports/', faq: 'questions-frequentes/', cases: 'etudes-de-cas/' },
 };
 // los idiomas extra usan las secciones del inglés (/de/services/, /ja/reports/…)
 for (const l of EXTRA) SECTION[l] = SECTION.en;
@@ -21,6 +21,8 @@ export const servicesIndex = lang => ROOT[lang] + SECTION[lang].services;
 export const reportsIndex = lang => ROOT[lang] + SECTION[lang].reports;
 export const serviceUrl = (key, lang) => { const s = SERVICES.find(x => x.key === key); return servicesIndex(lang) + s[lang].slug + '/'; };
 export const faqUrl = lang => ROOT[lang] + SECTION[lang].faq;
+export const casosIndex = lang => ROOT[lang] + SECTION[lang].cases;
+export const casoUrl = (slug, lang) => casosIndex(lang) + slug + '/';
 export const reportUrl = (slug, lang) => reportsIndex(lang) + slug + '/';
 // la misma página en cada idioma: { es, en, pt }
 export const urlsOf = fn => Object.fromEntries(LANGS.map(l => [l, fn(l)]));
