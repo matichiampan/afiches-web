@@ -187,7 +187,7 @@ for (const lang of LANGS) {
 }
 
 // ---------- preguntas frecuentes (antes estaban en la home) ----------
-const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/s+/g, ' ').trim();
+const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 for (const lang of LANGS) {
   const url = faqUrl(lang), alts = urlsOf(faqUrl);
   const items = [[L(lang, 'Inicio', 'Home'), home(lang)], [L(lang, 'Preguntas frecuentes', 'FAQ'), url]];
